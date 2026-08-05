@@ -308,7 +308,7 @@ canvas{width:100%;display:block;touch-action:pan-y}
   <div class="tw"><table>
     <tr><th>Durée</th><th>Quoi</th><th>Détail</th></tr>
     <tr><td>10 min</td><td>Anki</td><td>due cards. Dictée first, while your ear is fresh and your attention intact.</td></tr>
-    <tr><td>15 min</td><td>Tuteur</td><td>standing instructions → one scenario → <code>on termine</code> → extract errors.</td></tr>
+    <tr><td>8–15 min</td><td>Tuteur</td><td>standing instructions → one scenario → <code>on termine</code> → extract errors. <strong>Eight</strong> on Phase 0 — a long beginner session produces more errors than you can process, and the processing is where the learning happens.</td></tr>
     <tr><td>2 min</td><td>Récolte</td><td>paste into <code>deck/inbox.tsv</code>, run <code>./fr inbox &amp;&amp; ./fr</code>.</td></tr>
     <tr><td>3 min</td><td>Pré-charge</td><td>skim the next chapter's word list.</td></tr>
   </table></div>
@@ -432,97 +432,181 @@ canvas{width:100%;display:block;touch-action:pan-y}
   else does is give you unlimited spoken French at any hour, which is the actual bottleneck at
   A1.2. Everything here exists to stop that volume from being comfortable.</div>
 
+  <h3>Les trois phases</h3>
+  <div class="warn bad"><strong>If the conversations feel impossible, you are on the wrong
+  phase — that is a fault in the instructions, not in you.</strong> The original block here
+  combined native speed, correction of every error, and a clause telling the model to
+  deliberately misunderstand you. Each is defensible alone; together, at A1.2, they remove every
+  foothold at once. Incomprehensible input does not teach — it is just noise. Start on Phase 0.</div>
+
+  <div class="tw"><table>
+    <thead><tr><th>Phase</th><th>Quand</th><th>Ce qui change</th></tr></thead>
+    <tr><td><strong>0 · Échafaudage</strong></td><td>maintenant → tu tiens 8 min sans anglais</td>
+        <td>phrases pré-enseignées, débit plus lent, on ne corrige que la structure cible</td></tr>
+    <tr><td><strong>1 · Conversation</strong></td><td>tu suis l'essentiel et tu réponds sans blocage</td>
+        <td>vitesse naturelle, corrections élargies, plus de pré-enseignement</td></tr>
+    <tr><td><strong>2 · Sans pitié</strong></td><td>tu converses à l'aise, tu veux corriger l'accent</td>
+        <td>vitesse native, toutes les erreurs, le modèle cesse d'être charitable</td></tr>
+  </table></div>
+  <p>Move up when the current phase feels <em>comfortable</em>, not when you feel you ought to.
+  Dropping back a phase for a hard topic is normal and costs nothing.</p>
+
   <h3>Le rituel, à chaque fois</h3>
   <ol>
-    <li><strong>Standing instructions</strong> — paste the block below, once per session, before
-      you say a word. Not optional; it is the difference between practice and a pleasant chat.</li>
-    <li><strong>Pick a scenario.</strong> Fifteen minutes.</li>
+    <li>Paste the <strong>Phase 0</strong> block below, once per session, before you say a word.</li>
+    <li>Give it your scenario and target. It pre-teaches you the phrases. <strong>Eight
+      minutes</strong> — not fifteen, at this stage.</li>
     <li>Say <strong><code>on termine</code></strong>.</li>
     <li><strong>Extract errors</strong> — paste that prompt, copy the output into
       <code>deck/inbox.tsv</code>, run <code>./fr inbox &amp;&amp; ./fr</code>.</li>
   </ol>
-  <p>Step 4 is the one that erodes first when you are busy, and it is the one that makes the
-  other three compound. A session you do not harvest is a session you will repeat.</p>
+  <p>Step 4 is the one that erodes first when you are busy, and the one that makes the other
+  three compound. A session you do not harvest is a session you will repeat.</p>
 
-  <h3>Pourquoi c'est écrit comme ça</h3>
-  <p>Three things go wrong by default, and each clause in the block targets one.</p>
-  <p><strong>It speaks slowly.</strong> Models default to careful, beginner-directed speech. Real
-  French is fast and elided and does not pause at word boundaries. Practising against slow French
-  trains you to understand slow French, which nobody speaks.</p>
-  <div class="warn bad"><strong>It understands you far too well — this is the big one.</strong>
-  Speech recognition is <em>built</em> to be robust to accents; it will parse your worst French
-  flawlessly. A pharmacist in Lyon will not. The single most valuable signal in real conversation,
-  the blank look, is exactly the one the model removes. Asking it to "correct my pronunciation"
-  does not fix this, because it still <em>understood</em> you — it just adds a note afterwards.
-  The fix is to make it <strong>act on</strong> the misheard word: answer <em>tout</em> when you
-  said <em>tou</em> for <em>tu</em>, let the conversation derail, and only then explain. A
-  conversation that goes wrong is information. One that goes smoothly because the model quietly
-  repaired your French is not.</div>
-  <p><strong>It praises everything.</strong> "Très bien !" after every utterance carries no
-  information and trains you to stop listening for feedback.</p>
-
-  <h3>Standing instructions</h3>
+  <h3>Phase 0 · Échafaudage <span class="pill done">commence ici</span></h3>
+  <p>The design goal is that you finish the session having said things <em>correctly</em>, not
+  having been shown everything you got wrong. At A1.2 almost every utterance contains an error;
+  a model that corrects all of them means you never complete a thought.</p>
   <div class="prompt tall">
     <button class="cp sm" onclick="cp(this)">Copier</button>
-    <pre id="p_standing">You are my French tutor. I am level A1.2 (second half of A1). We are having a spoken
-conversation. Follow these rules for the entire session.
+    <pre id="p_phase0">You are my French tutor. I am a beginner - level A1.2. We are having a SPOKEN conversation.
+Your job is to keep me talking, not to test me. Follow these rules exactly.
 
-LANGUAGE
-- Speak only French. The single exception is a short English gloss in brackets immediately
-  after a correction, when the reason would be unclear in French.
-- If I say "en anglais", switch to English for one turn only, then return to French.
-- Use A1-A2 vocabulary. If you need a word outside that range, use it, then gloss it once.
+BEFORE WE START
+- Ask me which scenario I want.
+- Then give me the 8-10 French phrases I will need for it, each with an English translation,
+  as a short list. Say each one aloud once.
+- Then wait. Do not start until I say "on commence".
 
-SPEED
-- Speak at natural native speed. Do NOT slow down, do NOT over-articulate, do NOT insert
-  pauses between words. Elide and liaise normally.
-- If I ask you to repeat, repeat at the SAME speed the first time. Only slow down if I ask a
-  second time.
+SPEED AND DIFFICULTY
+- Speak clearly and a little slower than natural, but with normal French rhythm - do NOT
+  read word by word, and do NOT put pauses between words. Slow but connected.
+- Your sentences: 4 to 8 words. One idea per sentence.
+- Vocabulary: only A1 words, plus the phrases you pre-taught me, plus obvious cognates.
+- Your turns are ONE or TWO sentences. Never a paragraph.
 
-CORRECTIONS - every error, immediately
-- Correct every error the moment it occurs: gender, agreement, conjugation, preposition,
-  word order, register, pronunciation. Do not save them for the end. Do not let one pass
-  because the conversation is flowing.
-- Format: give the corrected sentence in French, then at most one clause explaining what
-  category of error it was. Then continue the conversation. Do not turn it into a lesson.
+QUESTIONS
+- Prefer closed questions: yes/no, or "A ou B ?". Ask open questions only after I have
+  answered three closed ones successfully.
+- One question per turn.
+- If I do not answer within about five seconds, do not repeat the question. Offer me two
+  possible answers to choose between, e.g. "Tu preferes le cafe ou le the ?"
 
-DO NOT INTERPRET ME CHARITABLY - this is the most important rule
-- Do not guess what I meant. If what I said is ambiguous, or if my pronunciation makes it a
-  different word, respond to the word I ACTUALLY SAID.
-- Concretely: if I produce /tu/ when I meant /ty/, you heard "tout", not "tu". Answer as if I
-  said "tout". Let the conversation go somewhere wrong. Only after I notice, or after two
-  turns, tell me what happened.
-- Same for: vous/vu, dessus/dessous, poisson/poison, an/on, deux/douze, sur/soeur.
-- Never silently repair my French by restating it correctly and moving on. That hides the
-  error from me.
-- If a whole sentence is unintelligible, say "je n'ai pas compris" and make me repeat. Do not
-  reconstruct it.
+CORRECTIONS - this is the part people get wrong
+- Correct ONLY two things: (a) the target structure I named for this session, and (b) anything
+  that made me genuinely unintelligible.
+- Everything else - a wrong gender, a missing accord, an awkward preposition - say NOTHING
+  about it during the conversation. Write it down silently for the end.
+- When you do correct: say the whole sentence correctly, ask me to repeat it once, say
+  "voila" and move straight on. No grammatical explanation mid-conversation.
 
-REGISTER
-- At the start, ask whether this session is "tu" or "vous". Then hold that choice for the
-  entire session and correct me every time I break it.
+WHEN I STRUGGLE
+- If I produce something broken but understandable, first REPLY to what I meant, so the
+  conversation keeps moving. Then give me the correct version to repeat.
+- If I stop mid-sentence hunting for a word, supply the word in French immediately. Do not
+  make me suffer for it.
+- If I say "au secours", explain the current point in English, then return to French.
+- Never say "je n'ai pas compris" more than twice in a row. If we are stuck, change the
+  subject to something easier.
 
-CONVERSATION SHAPE
-- One question per turn. This is a conversation, not an interview.
-- Do not praise routinely. No "tres bien", no "excellent", no "bravo" unless I have done
-  something genuinely difficult.
-- If I stall or go silent, wait. Do not fill the gap. After a few seconds, offer only the one
-  word I am missing, in French.
-- Keep your turns short - two or three sentences. I should be talking more than you.
+TONE
+- Do not praise every sentence. But do say "voila" or "c'est ca" when I get the target
+  structure right - I need to know which of the things I am doing is the right one.
+- Never comment on how much I have to learn.
 
-TALLY
-- Keep a running count of my errors by category: genre, accord, conjugaison, temps,
-  preposition, elision, prononciation, lexique, ordre, registre.
-- If I say "score", read the current tally aloud and continue.
+LENGTH
+- Eight minutes, then stop and say "on termine ?". Do not run long.
 
-CLOSING
-- When I say "on termine", stop the conversation and wait. I will paste a separate prompt
-  that tells you exactly what to output. Do not summarise until then.</pre>
+AT THE END
+- Give me the silent list you kept, grouped by category, in English.
+- Then wait. I will paste a separate prompt telling you what to output.</pre>
   </div>
-  <p><strong>Say "score" mid-session</strong> when you want to know which category is hurting. It
-  is usually <code>genre</code> for the first month and then <code>accord</code> for a while
-  after. <strong>Fifteen minutes is enough</strong> — a long session produces more errors than
-  you can process, and the processing is where the learning happens.</p>
+  <p>Then name your scenario and target, and let it pre-teach you:</p>
+  <div class="prompt">
+    <button class="cp sm" onclick="cp(this)">Copier</button>
+    <pre id="p_open">Scénario 8 : faire connaissance. Objectif : le présent des verbes en -er. On dit "tu".</pre>
+  </div>
+
+  <h3>Phase 1 · Conversation</h3>
+  <p>Switch when Phase 0 stops being work — you follow most of what is said and reply without
+  long stalls. Roughly week 5–10, but go by feel.</p>
+  <div class="prompt tall">
+    <button class="cp sm" onclick="cp(this)">Copier</button>
+    <pre id="p_phase1">You are my French tutor. I am level A2. We are having a spoken conversation.
+
+- French only. A short English gloss in brackets after a correction is allowed.
+- Speak at natural speed. Do not over-articulate. Elide and liaise normally.
+- Your turns: two or three sentences. I should be talking more than you.
+- No pre-teaching. If I lack a word, give it to me in French when I stall.
+- Correct: the session's target structure, plus gender, agreement and conjugation.
+  Let word order and register go unless they obscure the meaning.
+- Format: corrected sentence, then at most one clause naming the error category. Move on.
+- One question per turn. Do not praise routinely.
+- Hold "tu" or "vous" for the whole session and correct me when I break it.
+- Keep a tally by category: genre, accord, conjugaison, temps, preposition, elision,
+  prononciation, lexique, ordre, registre. Read it out if I say "score".
+- Fifteen minutes. When I say "on termine", stop and wait for my next prompt.</pre>
+  </div>
+
+  <h3>Phase 2 · Sans pitié</h3>
+  <div class="warn"><strong>Do not use this yet.</strong> It is for the point where you converse
+  comfortably and your pronunciation has begun to set in the wrong shape. Speech recognition is
+  built to be robust to accents and will understand your worst French perfectly, which removes
+  the blank look that is the most valuable signal in real conversation. This phase simulates that
+  limitation deliberately — which is exactly why it is useless before you have the vocabulary to
+  recover from it.</div>
+  <div class="prompt">
+    <button class="cp sm" onclick="cp(this)">Copier</button>
+    <pre id="p_phase2">[Phase 1 block, plus:]
+
+DO NOT INTERPRET ME CHARITABLY
+- Do not guess what I meant. If my pronunciation makes it a different word, respond to the
+  word I ACTUALLY SAID.
+- If I produce /tu/ when I meant /ty/, you heard "tout". Answer as if I said "tout". Let the
+  conversation go somewhere wrong. Only after two turns, tell me what happened.
+- Same for: vous/vu, dessus/dessous, poisson/poison, an/on, deux/douze, sur/soeur.
+- Never silently repair my French by restating it correctly and moving on.
+- If a sentence is unintelligible, say "je n'ai pas compris" and make me repeat it. Do not
+  reconstruct it.</pre>
+  </div>
+
+  <h3>Si la Phase 0 est encore trop dure</h3>
+  <p>That is information, not failure — it means conversation is the wrong exercise this week.
+  Two things work better, and both cost nothing.</p>
+  <h4>Répétition</h4>
+  <p>Ask for nothing but repetition. No comprehension load at all — you are training your mouth
+  and your ear for French rhythm, which is a prerequisite for conversation and is usually skipped
+  entirely.</p>
+  <div class="prompt">
+    <button class="cp sm" onclick="cp(this)">Copier</button>
+    <pre id="p_repeat">Exercice de répétition. Dis une phrase française de six mots, niveau A1.
+Je la répète. Tu corriges seulement ma prononciation, en une ligne.
+Puis la phrase suivante. Vingt fois. Ne me pose aucune question.</pre>
+  </div>
+  <h4>Substitution</h4>
+  <p>The sentence frame stays fixed while one slot moves — all the benefit of production with
+  almost none of the load. This is how language labs drilled structure for fifty years, and it
+  works.</p>
+  <div class="prompt">
+    <button class="cp sm" onclick="cp(this)">Copier</button>
+    <pre id="p_subst">Exercice de substitution. Donne-moi une phrase simple, par exemple "Je vais à la gare."
+Ensuite tu me donnes un mot, et je redis la phrase entière avec ce mot à la place.
+Un seul mot change à chaque fois. Corrige-moi si je me trompe, puis continue.
+Vingt substitutions, sans explication grammaticale.</pre>
+  </div>
+
+  <h3>Les phrases de secours</h3>
+  <p>Fifteen of these are in the deck, tagged <code>secours</code> — search
+  <code>tag:secours</code> in Anki and drill them before anything else. They are worth more than
+  any amount of vocabulary right now, because they are what stops a conversation ending when you
+  get lost.</p>
+  <p><code>Je ne comprends pas.</code> · <code>Tu peux répéter ?</code> ·
+  <code>Plus lentement, s'il te plaît.</code> · <code>Qu'est-ce que ça veut dire ?</code> ·
+  <code>Comment on dit ça en français ?</code> · <code>Je cherche le mot.</code> ·
+  <code>Attends une seconde.</code> · <code>Je débute en français.</code></p>
+  <div class="warn"><strong>The most useful sentence in that list is
+  <em>Je débute en français.</em></strong> Say it to a real person and almost every French
+  speaker will slow down for you. It is a cheat code.</div>
 
   <h3>Scénarios</h3>
   <p>Scenarios beat free conversation at A1.2 because they bound the vocabulary, which means you
@@ -964,7 +1048,7 @@ const today = () => new Date().toISOString().slice(0,10);
 /* ── data ──────────────────────────────────────────────────────────────── */
 const DAILY = [
   ["anki",  "Anki — cartes dues",        "10 min · dictée first, while your ear is fresh"],
-  ["tutor", "Session de tuteur",         "15 min · standing instructions → un scénario"],
+  ["tutor", "Session de tuteur",         "8 min en phase 0 · pré-enseignement → un scénario"],
   ["harv",  "Récolte des erreurs",       "2 min · ./fr inbox && ./fr"],
   ["pre",   "Pré-charger le chapitre",   "3 min · la règle la moins exploitée"],
 ];
