@@ -744,6 +744,17 @@ count by category.</pre>
   <p>Deck options do not travel reliably inside an <code>.apkg</code>, so the builder never
   touches them. After your first import, set these and leave them alone.</p>
   <div class="card" id="ankisetup"></div>
+  <div class="warn"><strong>Pourquoi si peu de nouvelles cartes.</strong> Every new card generates
+  roughly eight to ten reviews over the following months before its interval gets long, so the
+  daily load settles at about <em>nine times</em> the new-cards-per-day — 10 new becomes ~90
+  reviews. At around nine seconds a card averaged across the types (dictée cards are typed, so
+  nearer twenty-five), 90 reviews is exactly the ten-minute budget the protocol is built on.
+  Setting 40 new/day looks ambitious and quietly commits you to 40 minutes a day by week six,
+  which is how Anki decks get abandoned.
+  <br><br>Ten a day is slower than it feels like it should be. Leave it there for two weeks, then
+  look at the real review count and the real clock, and raise it only if you are comfortably under
+  budget. Class and tutor sessions will add cards faster than you retire them — that is the
+  intended direction.</div>
 
   <h3>L'audio</h3>
   <p>macOS <code>say</code> (Thomas, fr_FR) → <code>afconvert</code> → <code>.m4a</code>, cached by
@@ -1001,7 +1012,7 @@ const CATS = [
 const CORE = ["genre","accord","conjugaison"];
 
 const ANKI_SETUP = [
-  ["a1","Nouvelles cartes / jour par sous-deck","Vocabulaire 20 · Dictée 5 · Verbes 10 · Phonologie 5"],
+  ["a1","Nouvelles cartes / jour par sous-deck","Vocabulaire 5 · Dictée 2 · Verbes 2 · Phonologie 1 — commence bas, voir la note"],
   ["a2","FSRS activé",""],
   ["a3","Bury new siblings + bury review siblings","this is what keeps a word's recognition and production cards off the same day"],
   ["a4","Vérifié : l'audio se joue sur les 4 types",""],
