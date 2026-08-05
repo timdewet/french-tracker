@@ -1,0 +1,1390 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f1420">
+<title>French from Scratch</title>
+<style>
+:root{
+  --bg:#0f1420; --panel:#171d2b; --ink:#e8ecf5; --muted:#9aa6bd;
+  --accent:#5cc8ff; --accent2:#ffd166; --line:#ff6b6b; --grid:#28304a; --good:#8affc1;
+  --radius:12px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink);
+  font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+  -webkit-text-size-adjust:100%;
+}
+a{color:var(--accent)}
+code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9em}
+code{background:#0b0f18;border:1px solid var(--grid);border-radius:5px;padding:1px 5px}
+
+/* ── shell ─────────────────────────────────────────────────────────────── */
+.app{display:flex;min-height:100vh}
+.nav{
+  width:220px;flex:0 0 220px;background:var(--panel);border-right:1px solid var(--grid);
+  padding:20px 0;position:sticky;top:0;height:100vh;overflow-y:auto;
+}
+.brand{padding:0 20px 18px;border-bottom:1px solid var(--grid);margin-bottom:14px}
+.brand h1{font-size:17px;margin:0 0 4px;letter-spacing:.01em}
+.brand .sub{font-size:12px;color:var(--muted);margin:0}
+.nav a{
+  display:block;padding:9px 20px;color:var(--muted);text-decoration:none;font-size:14.5px;
+  border-left:3px solid transparent;
+}
+.nav a:hover{color:var(--ink);background:#1c2436}
+.nav a.on{color:var(--accent);border-left-color:var(--accent);background:#1c2436}
+.navfoot{padding:16px 20px 0;margin-top:14px;border-top:1px solid var(--grid)}
+.main{flex:1;min-width:0;padding:32px 40px 90px;max-width:1040px}
+section{display:none;animation:fade .18s ease}
+section.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+h2{font-size:26px;margin:0 0 6px;letter-spacing:-.01em}
+h3{font-size:18px;margin:32px 0 10px;color:var(--ink)}
+h4{font-size:15px;margin:22px 0 6px;color:var(--accent);letter-spacing:.02em}
+.lede{color:var(--muted);font-size:15px;margin:0 0 26px;max-width:70ch}
+.hook{
+  border-left:3px solid var(--accent);background:#141a28;padding:12px 16px;margin:0 0 26px;
+  border-radius:0 var(--radius) var(--radius) 0;font-size:15px;max-width:74ch;
+}
+.hook strong{color:var(--accent)}
+p{max-width:74ch}
+ul,ol{max-width:72ch;padding-left:22px}
+li{margin:5px 0}
+
+/* ── cards & grid ──────────────────────────────────────────────────────── */
+.card{background:var(--panel);border:1px solid var(--grid);border-radius:var(--radius);
+      padding:18px 20px;margin:0 0 18px}
+.card h3{margin-top:0}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+
+/* ── stat tiles ────────────────────────────────────────────────────────── */
+.stat{background:var(--panel);border:1px solid var(--grid);border-radius:var(--radius);padding:15px 17px}
+.stat .lab{font-size:11.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.stat .val{font-size:31px;font-weight:600;margin:6px 0 2px;font-variant-numeric:tabular-nums;
+           line-height:1.1}
+.stat .tgt{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.stat .val.hit{color:var(--good)} .stat .val.near{color:var(--accent2)}
+.stat .val.miss{color:var(--line)} .stat .val.none{color:var(--muted);font-size:22px}
+
+/* ── tables ────────────────────────────────────────────────────────────── */
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 0 18px}
+table{border-collapse:collapse;width:100%;font-size:14.5px;min-width:min(100%,520px)}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--grid);vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.05em;
+   white-space:nowrap}
+tbody tr:hover{background:#1a2233}
+
+/* ── forms ─────────────────────────────────────────────────────────────── */
+input[type=text],input[type=number],input[type=date],textarea,select{
+  background:#0b0f18;border:1px solid var(--grid);color:var(--ink);border-radius:8px;
+  padding:8px 10px;font:inherit;font-size:14.5px;width:100%;
+}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--accent)}
+label{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.05em;
+      color:var(--muted);margin:0 0 5px}
+.field{margin:0 0 12px}
+button{
+  background:#1f2940;border:1px solid var(--grid);color:var(--ink);border-radius:8px;
+  padding:8px 15px;font:inherit;font-size:14px;cursor:pointer;transition:.13s;
+}
+button:hover{background:#28344f;border-color:var(--accent)}
+button:active{transform:translateY(1px)}
+button.pri{background:var(--accent);color:#06121c;border-color:var(--accent);font-weight:600}
+button.pri:hover{background:#7ad3ff}
+button.sm{padding:5px 11px;font-size:12.5px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
+.row .field{flex:1 1 130px;margin:0}
+
+/* ── checklist ─────────────────────────────────────────────────────────── */
+/* .chk is a <label>, so it must undo the generic label styling above */
+.chk{display:flex;align-items:flex-start;gap:11px;padding:9px 0;margin:0;
+     border-bottom:1px solid var(--grid);cursor:pointer;user-select:none;
+     text-transform:none;letter-spacing:normal;color:var(--ink);font-size:inherit}
+.chk:last-child{border-bottom:0}
+.chk input{appearance:none;flex:0 0 19px;width:19px;height:19px;margin:2px 0 0;
+  border:1.5px solid var(--grid);border-radius:5px;background:#0b0f18;cursor:pointer;position:relative}
+.chk input:checked{background:var(--good);border-color:var(--good)}
+.chk input:checked::after{content:"✓";position:absolute;inset:0;color:#06121c;font-size:13px;
+  font-weight:700;display:flex;align-items:center;justify-content:center}
+.chk span{flex:1;font-size:14.5px}
+.chk input:checked+span{color:var(--muted);text-decoration:line-through}
+.chk .meta{display:block;font-size:12.5px;color:var(--muted);text-decoration:none!important;
+           margin-top:1px}
+
+/* ── progress bar ──────────────────────────────────────────────────────── */
+.bar{height:7px;background:#0b0f18;border-radius:4px;overflow:hidden;margin:9px 0 3px}
+.bar i{display:block;height:100%;background:var(--good);border-radius:4px;transition:width .3s}
+.barlab{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);
+        font-variant-numeric:tabular-nums}
+
+/* ── prompt blocks ─────────────────────────────────────────────────────── */
+.prompt{position:relative;margin:0 0 18px}
+.prompt pre{
+  background:#0b0f18;border:1px solid var(--grid);border-radius:var(--radius);
+  padding:16px 16px 16px;margin:0;overflow-x:auto;font-size:13px;line-height:1.55;
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:#cfe0f5;
+  white-space:pre;-webkit-overflow-scrolling:touch;
+}
+.prompt .cp{position:absolute;top:9px;right:9px;z-index:2}
+.prompt.tall pre{max-height:340px;overflow-y:auto}
+
+/* ── charts ────────────────────────────────────────────────────────────── */
+canvas{width:100%;display:block;touch-action:pan-y}
+.legend{display:flex;flex-wrap:wrap;gap:9px 15px;font-size:12px;color:var(--muted);margin-top:11px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;
+          vertical-align:-1px}
+.empty{color:var(--muted);font-size:14px;font-style:italic;padding:22px 0;text-align:center}
+
+.note{font-size:14px;color:var(--muted);border-top:1px solid var(--grid);
+      padding-top:14px;margin-top:26px;max-width:74ch}
+.warn{border-left:3px solid var(--accent2);background:#1e1b12;padding:12px 16px;
+      border-radius:0 var(--radius) var(--radius) 0;margin:0 0 18px;font-size:14.5px;max-width:74ch}
+.warn strong{color:var(--accent2)}
+.bad{border-left-color:var(--line);background:#1e1414}
+.bad strong{color:var(--line)}
+.pill{display:inline-block;font-size:11px;padding:2px 9px;border-radius:20px;
+      border:1px solid var(--grid);color:var(--muted);letter-spacing:.03em}
+.pill.done{color:var(--good);border-color:#2a5b41}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(80px);
+  background:var(--good);color:#06121c;padding:10px 20px;border-radius:20px;font-size:14px;
+  font-weight:600;transition:transform .25s;z-index:99;pointer-events:none}
+.toast.on{transform:translateX(-50%) translateY(0)}
+
+/* ── mobile ────────────────────────────────────────────────────────────── */
+.menu{display:none}
+@media (max-width:820px){
+  .app{flex-direction:column}
+  .nav{width:auto;flex:none;height:auto;position:sticky;top:0;z-index:20;padding:0;
+       border-right:0;border-bottom:1px solid var(--grid)}
+  .brand{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;
+         margin:0;border-bottom:0}
+  .menu{display:block}
+  .navlinks{display:none;padding:6px 0 10px;border-top:1px solid var(--grid)}
+  .navlinks.open{display:block}
+  .nav a{padding:11px 16px}
+  .navfoot{padding:14px 16px 4px}
+  .main{padding:20px 16px 70px}
+  h2{font-size:22px}
+  .stat .val{font-size:26px}
+  th,td{padding:7px 9px;font-size:13.5px}
+}
+</style>
+</head>
+<body>
+
+<div class="app">
+<aside class="nav">
+  <div class="brand">
+    <div>
+      <h1>French from Scratch</h1>
+      <p class="sub" id="brandsub">A1.2 · depuis le 4 août 2026</p>
+    </div>
+    <button class="menu sm" onclick="document.getElementById('nl').classList.toggle('open')">☰</button>
+  </div>
+  <div class="navlinks" id="nl">
+    <a href="#" data-go="dash" class="on">Tableau de bord</a>
+    <a href="#" data-go="protocole">Protocole</a>
+    <a href="#" data-go="syllabus">Syllabus</a>
+    <a href="#" data-go="tuteur">Tuteur</a>
+    <a href="#" data-go="deck">Deck</a>
+    <a href="#" data-go="journal">Journal</a>
+    <a href="#" data-go="notions">Notions</a>
+    <a href="#" data-go="systeme">Système</a>
+    <div class="navfoot">
+      <button class="sm" onclick="exportState()">Export ↓</button>
+      <button class="sm" onclick="document.getElementById('imp').click()">Import ↑</button>
+      <input type="file" id="imp" accept="application/json" style="display:none" onchange="importState(this)">
+    </div>
+  </div>
+</aside>
+
+<main class="main">
+
+<!-- ══ TABLEAU DE BORD ═══════════════════════════════════════════════════ -->
+<section id="dash" class="on">
+  <h2>Tableau de bord</h2>
+  <p class="lede">The bottleneck is not knowledge, it is hours of producing and parsing speech
+  under time pressure. Everything here measures whether that is changing.</p>
+
+  <div class="card">
+    <h3>La boucle du jour <span class="pill" id="daydate"></span></h3>
+    <div id="daily"></div>
+    <div class="bar"><i id="daybar" style="width:0%"></i></div>
+    <div class="barlab"><span id="daytxt">0 / 4</span><span>resets at midnight</span></div>
+  </div>
+
+  <h3>Les quatre chiffres</h3>
+  <div class="grid g4" id="stats"></div>
+
+  <div class="card">
+    <h3>Enregistrer une mesure</h3>
+    <div class="row">
+      <div class="field"><label>Date</label><input type="date" id="m_date"></div>
+      <div class="field"><label>Dictée %</label><input type="number" id="m_dictee" min="0" max="100" placeholder="85"></div>
+      <div class="field"><label>Paires / 20</label><input type="number" id="m_pairs" min="0" max="20" placeholder="18"></div>
+      <div class="field"><label>Verbes (s)</label><input type="number" id="m_lat" min="0" step="0.1" placeholder="2.0"></div>
+      <div class="field" style="flex:0 0 auto"><button class="pri" onclick="addMetric()">Ajouter</button></div>
+    </div>
+    <p class="note" style="margin-top:14px;padding-top:12px">Leave a field blank to skip it —
+    partial entries are fine. Verb latency stays empty until <code>./fr drill verbs</code> exists.</p>
+  </div>
+
+  <div class="grid g2">
+    <div class="card">
+      <h3>Dictée · précision</h3>
+      <canvas id="c_dictee" data-h="180"></canvas>
+      <div class="legend"><span><i style="background:var(--accent)"></i>mesuré</span>
+        <span><i style="background:var(--good)"></i>cible A1.2 : 85%</span></div>
+    </div>
+    <div class="card">
+      <h3>Paires minimales · /20</h3>
+      <canvas id="c_pairs" data-h="180"></canvas>
+      <div class="legend"><span><i style="background:var(--accent2)"></i>mesuré</span>
+        <span><i style="background:var(--good)"></i>cible A1.2 : 18</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Mélange des erreurs</h3>
+    <p style="font-size:14px;color:var(--muted);margin-top:0">The total is nearly useless — it
+    tracks how much you talked. The <strong style="color:var(--ink)">mix</strong> is the
+    instrument. Watch the mass move from red to green.</p>
+    <div class="row" id="tallyform"></div>
+    <div style="margin-top:16px"><button class="pri" onclick="addTally()">Ajouter le relevé</button></div>
+    <canvas id="c_tally" data-h="200" style="margin-top:20px"></canvas>
+    <div class="legend" id="tallylegend"></div>
+    <div class="grid g2" style="margin-top:18px">
+      <div class="stat"><div class="lab">Part grammaire de base</div>
+        <div class="val" id="coreshare">—</div>
+        <div class="tgt">genre + accord + conjugaison · lower is better</div></div>
+      <div class="stat"><div class="lab">Part lexique</div>
+        <div class="val" id="lexshare">—</div>
+        <div class="tgt">the goal state — only vocabulary left</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PROTOCOLE ═════════════════════════════════════════════════════════ -->
+<section id="protocole">
+  <h2>Protocole</h2>
+  <div class="hook"><strong>Thirty minutes a day beats three hours on Saturday, and it is not
+  close.</strong> Spaced repetition only works if the spacing happens; a week's gap turns review
+  into relearning. This protocol is deliberately smaller than what you could do on a good day,
+  because it has to survive a bad one.</div>
+
+  <h3>Les cinq règles</h3>
+  <p>These are the whole method. Everything else is scaffolding.</p>
+
+  <h4>1 · Nouns are never learned bare</h4>
+  <p><code>une table</code>, never <code>table</code>. Gender retrofitted later is agony, and the
+  article carries it for free. The build rejects any noun without one, and cross-checks the
+  article against the gender column.</p>
+
+  <h4>2 · Speak more than you study</h4>
+  <p>At A1.2 the constraint is production under time pressure, not knowledge. Fifteen minutes of
+  talking beats an hour of grammar reading, every time.</p>
+
+  <h4>3 · Score with something that cannot be charitable</h4>
+  <p>Anki's character-exact dictée diff, and minimal-pair cards scored by which file played. A
+  model's opinion of your French is generous by construction.</p>
+
+  <h4>4 · Every error becomes a card</h4>
+  <p>An error you correct and move on from will recur. An error that becomes a dictation sentence
+  with its trap named will not. This is what the <em>extract errors</em> prompt exists for.</p>
+
+  <h4>5 · Pre-load the chapter</h4>
+  <p>Work through the next unit's vocabulary <em>before</em> the lesson. Twenty minutes, and it
+  turns every class into your second exposure. The cheapest way to be ahead of a class, and
+  almost entirely unexploited by most students.</p>
+
+  <h3>La boucle quotidienne — 30 min</h3>
+  <div class="tw"><table>
+    <tr><th>Durée</th><th>Quoi</th><th>Détail</th></tr>
+    <tr><td>10 min</td><td>Anki</td><td>due cards. Dictée first, while your ear is fresh and your attention intact.</td></tr>
+    <tr><td>15 min</td><td>Tuteur</td><td>standing instructions → one scenario → <code>on termine</code> → extract errors.</td></tr>
+    <tr><td>2 min</td><td>Récolte</td><td>paste into <code>deck/inbox.tsv</code>, run <code>./fr inbox &amp;&amp; ./fr</code>.</td></tr>
+    <tr><td>3 min</td><td>Pré-charge</td><td>skim the next chapter's word list.</td></tr>
+  </table></div>
+  <p>On a bad day, do the ten minutes of Anki and nothing else. Reviews degrade if skipped; the
+  conversation can wait a day without cost.</p>
+
+  <h3>La boucle hebdomadaire</h3>
+  <div class="tw"><table>
+    <tr><th>Quand</th><th>Quoi</th></tr>
+    <tr><td>1 h / semaine</td><td><strong>Human tutor</strong> — italki, €10–15. The one thing AI cannot substitute for.</td></tr>
+    <tr><td>2–3× / semaine</td><td><strong>Dictation block</strong> instead of a conversation.</td></tr>
+    <tr><td>1× / semaine</td><td><strong>Scenario 11</strong> (passé composé). It is where A1.2 sticks or doesn't.</td></tr>
+    <tr><td>Dimanche, 10 min</td><td>Read the error mix. Which category is growing? Aim next week's scenarios at it.</td></tr>
+  </table></div>
+
+  <h3>Sur l'écoute passive</h3>
+  <div class="warn"><strong>Be honest about this one</strong> — it is the most over-recommended
+  activity in language learning. Podcasts and French radio while you work are <em>low-yield at
+  A1.2</em>: you cannot acquire what you cannot parse, and at this level you cannot yet parse
+  connected speech. What it does give you is habituation to French prosody, which is real but
+  small. It starts paying properly around A2/B1, when InnerFrench, Easy French and Piece of
+  French become comprehensible rather than decorative. Until then, spend the time talking.</div>
+
+  <h3>Les quatre chiffres</h3>
+  <p>Hours studied and cards reviewed both go up whether or not anything is working. They feel
+  like progress and measure effort. These four measure capability instead.</p>
+
+  <h4>1 · Dictée character accuracy — the headline</h4>
+  <p>The percentage of characters correct on <code>Français::Dictée</code>, accents and
+  punctuation included. Anki's <code>{{type:}}</code> diff scores it on every review.</p>
+  <p><strong>Why it is the headline:</strong> it is the only number that moves for both listening
+  and grammar. You cannot spell <em>elles se sont levées</em> correctly without having heard it
+  accurately <em>and</em> knowing the agreement rule. Nothing else tests both at once.</p>
+  <div class="tw"><table>
+    <tr><th></th><th>Valeur</th></tr>
+    <tr><td>Baseline (semaine 1)</td><td>55–70% attendu</td></tr>
+    <tr><td>Cible A1.2</td><td><strong>≥ 85%</strong> sur des phrases inédites</td></tr>
+    <tr><td>Cible A2</td><td>≥ 92%, et les erreurs deviennent lexicales plutôt que grammaticales</td></tr>
+  </table></div>
+
+  <h4>2 · Minimal-pair discrimination</h4>
+  <p>Correct out of 20, broken down by contrast. Baseline is typically 11–14 (chance is 10);
+  the A1.2 target is <strong>≥ 18/20</strong>, and <strong>≥ 5/7 on /y/–/u/ specifically</strong>.</p>
+  <p>The /y/–/u/ breakdown matters more than the total. It is the contrast English ears genuinely
+  cannot hear at first — English uses lip rounding as the cue and French uses tongue position —
+  and it is the one that changes meaning most often in ordinary sentences.</p>
+
+  <h4>3 · Verb-form latency</h4>
+  <p>Seconds to produce a conjugated form from <em>infinitif · temps · personne</em>. Target
+  <strong>&lt; 2.0 s</strong>. <em>Currently unmeasured</em> — it needs
+  <code>./fr drill verbs</code>, which is not built yet. Saying so is better than substituting a
+  worse proxy.</p>
+  <p><strong>Why latency and not accuracy:</strong> accuracy on 30 verbs hits 95% within weeks
+  and then stops being informative. Automaticity is the target and it is invisible to accuracy.
+  Anki cannot measure it either — spaced repetition optimises the retention <em>interval</em>,
+  and one review a day is the opposite of the massed practice automaticity needs.</p>
+
+  <h4>4 · Error-category mix</h4>
+  <p>The total error count is nearly useless — it tracks how much you talked. The <em>mix</em> is
+  the instrument. Over two months you want the mass moving rightwards:</p>
+  <div class="prompt"><pre>genre → accord → conjugaison → temps → préposition → registre → lexique</pre></div>
+  <p>Errors moving from <code>genre</code> to <code>accord</code> is progress. Moving from
+  <code>conjugaison</code> to <code>lexique</code> is real progress — the machinery is automatic
+  and you are limited only by vocabulary, which is the easy problem. A category flat for three
+  weeks is a scenario-selection instruction.</p>
+
+  <h3>Cadence de mesure</h3>
+  <p><strong>Weekly, 10 minutes, Sunday.</strong> Read the mix, pick next week's scenarios.
+  <strong>Monthly, 20 minutes.</strong> Run a cold dictée block on sentences you have never seen —
+  cards you have already reviewed give an inflated number.</p>
+  <div class="warn"><strong>Do not measure more often than that.</strong> All four numbers are
+  noisy at the scale of days, and watching them daily converts a study system into an anxiety
+  generator.</div>
+</section>
+
+<!-- ══ SYLLABUS ══════════════════════════════════════════════════════════ -->
+<section id="syllabus">
+  <h2>Syllabus · A1.2</h2>
+  <div class="hook"><strong>Fill in the <em>unité</em> column from your course handout.</strong>
+  The themes below are the standard A1.2 communicative objectives and are correct regardless of
+  method. The unit <em>numbers</em> are not — Édito A1 and Défi 1 divide them differently, and a
+  guessed number would silently mis-file every card you add for the rest of the course.</div>
+
+  <p>Class started 2026-08-04. Method: Édito / Défi — <strong>confirm which, and which
+  edition.</strong> The <code>tag</code> is what goes in <code>deck/vocab.tsv</code>, so a
+  chapter can be pulled up in Anki with <code>tag:ch3</code>.</p>
+
+  <div class="tw"><table>
+    <thead><tr><th>Unité</th><th>Thème</th><th>Objectifs grammaticaux</th><th>Tag</th><th>Pré-chargé</th></tr></thead>
+    <tbody id="syltable"></tbody>
+  </table></div>
+  <div class="bar"><i id="sylbar" style="width:0%"></i></div>
+  <div class="barlab"><span id="syltxt">0 / 10 pré-chargés</span><span>règle 5</span></div>
+
+  <h3>Comment pré-charger un chapitre</h3>
+  <p>Twenty minutes, the evening before.</p>
+  <ol>
+    <li>Open the unit. Read the vocabulary list and the grammar box. <strong>Do not do the
+      exercises</strong> — that is what class is for.</li>
+    <li>Type the words you do not know into <code>deck/inbox.tsv</code> under
+      <code>#VOCAB</code>, <strong>with their articles</strong>. Twenty is plenty; the unit will
+      supply the rest in context.</li>
+    <li><code>./fr inbox &amp;&amp; ./fr</code></li>
+    <li>Review the new cards that evening and again in the morning.</li>
+  </ol>
+  <p>The point is not to learn the chapter in advance. It is to make the lesson a <em>review</em>,
+  which is where retention happens, instead of a first exposure, where it mostly doesn't.</p>
+
+  <div class="warn"><strong>On typing in your textbook's vocabulary.</strong> Doing that for your
+  own study, in a private folder, is ordinary personal use of a book you bought. It stays that
+  way as long as the deck is not published — see the note on GitHub in <em>Système</em>. Rows
+  entered from the textbook are tagged <code>source=class</code> so they stay distinguishable
+  from the authored seed.</div>
+</section>
+
+<!-- ══ TUTEUR ════════════════════════════════════════════════════════════ -->
+<section id="tuteur">
+  <h2>Tuteur</h2>
+  <div class="hook"><strong>Volume is what the AI tutor is for.</strong> Not accuracy of
+  feedback, not accent coaching — those it does adequately at best. What it does that nothing
+  else does is give you unlimited spoken French at any hour, which is the actual bottleneck at
+  A1.2. Everything here exists to stop that volume from being comfortable.</div>
+
+  <h3>Le rituel, à chaque fois</h3>
+  <ol>
+    <li><strong>Standing instructions</strong> — paste the block below, once per session, before
+      you say a word. Not optional; it is the difference between practice and a pleasant chat.</li>
+    <li><strong>Pick a scenario.</strong> Fifteen minutes.</li>
+    <li>Say <strong><code>on termine</code></strong>.</li>
+    <li><strong>Extract errors</strong> — paste that prompt, copy the output into
+      <code>deck/inbox.tsv</code>, run <code>./fr inbox &amp;&amp; ./fr</code>.</li>
+  </ol>
+  <p>Step 4 is the one that erodes first when you are busy, and it is the one that makes the
+  other three compound. A session you do not harvest is a session you will repeat.</p>
+
+  <h3>Pourquoi c'est écrit comme ça</h3>
+  <p>Three things go wrong by default, and each clause in the block targets one.</p>
+  <p><strong>It speaks slowly.</strong> Models default to careful, beginner-directed speech. Real
+  French is fast and elided and does not pause at word boundaries. Practising against slow French
+  trains you to understand slow French, which nobody speaks.</p>
+  <div class="warn bad"><strong>It understands you far too well — this is the big one.</strong>
+  Speech recognition is <em>built</em> to be robust to accents; it will parse your worst French
+  flawlessly. A pharmacist in Lyon will not. The single most valuable signal in real conversation,
+  the blank look, is exactly the one the model removes. Asking it to "correct my pronunciation"
+  does not fix this, because it still <em>understood</em> you — it just adds a note afterwards.
+  The fix is to make it <strong>act on</strong> the misheard word: answer <em>tout</em> when you
+  said <em>tou</em> for <em>tu</em>, let the conversation derail, and only then explain. A
+  conversation that goes wrong is information. One that goes smoothly because the model quietly
+  repaired your French is not.</div>
+  <p><strong>It praises everything.</strong> "Très bien !" after every utterance carries no
+  information and trains you to stop listening for feedback.</p>
+
+  <h3>Standing instructions</h3>
+  <div class="prompt tall">
+    <button class="cp sm" onclick="cp(this)">Copier</button>
+    <pre id="p_standing">You are my French tutor. I am level A1.2 (second half of A1). We are having a spoken
+conversation. Follow these rules for the entire session.
+
+LANGUAGE
+- Speak only French. The single exception is a short English gloss in brackets immediately
+  after a correction, when the reason would be unclear in French.
+- If I say "en anglais", switch to English for one turn only, then return to French.
+- Use A1-A2 vocabulary. If you need a word outside that range, use it, then gloss it once.
+
+SPEED
+- Speak at natural native speed. Do NOT slow down, do NOT over-articulate, do NOT insert
+  pauses between words. Elide and liaise normally.
+- If I ask you to repeat, repeat at the SAME speed the first time. Only slow down if I ask a
+  second time.
+
+CORRECTIONS - every error, immediately
+- Correct every error the moment it occurs: gender, agreement, conjugation, preposition,
+  word order, register, pronunciation. Do not save them for the end. Do not let one pass
+  because the conversation is flowing.
+- Format: give the corrected sentence in French, then at most one clause explaining what
+  category of error it was. Then continue the conversation. Do not turn it into a lesson.
+
+DO NOT INTERPRET ME CHARITABLY - this is the most important rule
+- Do not guess what I meant. If what I said is ambiguous, or if my pronunciation makes it a
+  different word, respond to the word I ACTUALLY SAID.
+- Concretely: if I produce /tu/ when I meant /ty/, you heard "tout", not "tu". Answer as if I
+  said "tout". Let the conversation go somewhere wrong. Only after I notice, or after two
+  turns, tell me what happened.
+- Same for: vous/vu, dessus/dessous, poisson/poison, an/on, deux/douze, sur/soeur.
+- Never silently repair my French by restating it correctly and moving on. That hides the
+  error from me.
+- If a whole sentence is unintelligible, say "je n'ai pas compris" and make me repeat. Do not
+  reconstruct it.
+
+REGISTER
+- At the start, ask whether this session is "tu" or "vous". Then hold that choice for the
+  entire session and correct me every time I break it.
+
+CONVERSATION SHAPE
+- One question per turn. This is a conversation, not an interview.
+- Do not praise routinely. No "tres bien", no "excellent", no "bravo" unless I have done
+  something genuinely difficult.
+- If I stall or go silent, wait. Do not fill the gap. After a few seconds, offer only the one
+  word I am missing, in French.
+- Keep your turns short - two or three sentences. I should be talking more than you.
+
+TALLY
+- Keep a running count of my errors by category: genre, accord, conjugaison, temps,
+  preposition, elision, prononciation, lexique, ordre, registre.
+- If I say "score", read the current tally aloud and continue.
+
+CLOSING
+- When I say "on termine", stop the conversation and wait. I will paste a separate prompt
+  that tells you exactly what to output. Do not summarise until then.</pre>
+  </div>
+  <p><strong>Say "score" mid-session</strong> when you want to know which category is hurting. It
+  is usually <code>genre</code> for the first month and then <code>accord</code> for a while
+  after. <strong>Fifteen minutes is enough</strong> — a long session produces more errors than
+  you can process, and the processing is where the learning happens.</p>
+
+  <h3>Scénarios</h3>
+  <p>Scenarios beat free conversation at A1.2 because they bound the vocabulary, which means you
+  fail on grammar and pronunciation rather than on nouns you were never going to know. Tap a row
+  to copy a session-opening line.</p>
+  <div class="tw"><table>
+    <thead><tr><th>#</th><th>Scénario</th><th>Objectif grammatical</th><th>Vocabulaire</th></tr></thead>
+    <tbody id="scentable"></tbody>
+  </table></div>
+  <div class="warn"><strong>Do scenario 11 disproportionately often.</strong> The passé composé is
+  where A1.2 either sticks or doesn't, and the auxiliary choice only becomes automatic through
+  repetition under time pressure. Once a week for a couple of months.
+  <br><br><strong>Scenario 18 is deliberately hard.</strong> Explaining your own research in A1
+  vocabulary forces circumlocution, the most practical skill at this level. You will not have the
+  word for <em>nucleoid</em>; the exercise is getting the idea across anyway. Do not let the model
+  supply technical vocabulary, and tell it so.
+  <br><br><strong>Repeat scenarios rather than always taking a new one.</strong> The second run is
+  where you stop reaching for nouns and start noticing your grammar. A new setting every day feels
+  like progress and mostly isn't.</div>
+
+  <h3>La dictée</h3>
+  <p>French orthography encodes grammar that is completely silent in speech — plurals,
+  agreements, most verb endings. <code>parle</code>, <code>parles</code> and <code>parlent</code>
+  are the same sound. Writing down what you hear is the only exercise that tests your ear and your
+  grammar in the same stroke, and it is brutally honest: you either heard it or you did not.</p>
+  <div class="warn bad"><strong>A voice model will not diff your answer honestly.</strong> It
+  interprets rather than compares. Give it <em>elle est aller à la pharmacie</em> and it will very
+  often say "presque parfait !" — because it understood you, and understanding is what it is built
+  for. It waves through missing accents, silent-ending errors and agreement mistakes precisely
+  because those do not change the meaning.</div>
+  <div class="tw"><table>
+    <tr><th></th><th>fait quoi</th><th>pourquoi</th></tr>
+    <tr><td><strong>Anki</strong></td><td><strong>note</strong></td><td><code>{{type:Phrase}}</code> is a character-exact diff. Miss one accent and it lights up red. No judgement, no charity.</td></tr>
+    <tr><td><strong>Le tuteur</strong></td><td><strong>diagnostique</strong></td><td>names the <em>category</em> and generates the next sentence targeting the same trap. A diff cannot do that.</td></tr>
+  </table></div>
+  <div class="prompt">
+    <button class="cp sm" onclick="cp(this)">Copier</button>
+    <pre id="p_dictee">Exercice de dictee. Suis cette boucle exactement, dix fois.
+
+1. Dis UNE phrase francaise de 6 a 12 mots, a vitesse naturelle. Niveau A1.2.
+2. Ne l'ecris pas. Ne la traduis pas. Attends.
+3. Je te dis ce que j'ai entendu, a l'oral, en epelant les mots difficiles si besoin.
+4. Tu me dis ce qui est faux - la CATEGORIE de l'erreur, pas seulement la correction :
+   accord, homophone verbal, liaison, genre, elision, ordre, terminaison muette.
+5. Repete la phrase une fois, lentement, puis passe a la suivante.
+6. La phrase suivante doit viser LE MEME piege, avec d'autres mots. Ne change de piege
+   que lorsque j'ai reussi deux fois de suite.
+
+Commence par le piege : les terminaisons muettes (-e / -es / -ent).
+
+A la fin, donne-moi les dix phrases correctes au format #PHRASES.</pre>
+  </div>
+  <p>That last line matters — it hands you ten ready-made dictation cards.</p>
+
+  <h4>Les pièges, dans l'ordre où ils mordent</h4>
+  <ol>
+    <li><strong>Terminaisons muettes</strong> — <code>-e / -es / -ent</code> are all silent.
+      <em>il parle</em> = <em>ils parlent</em>.</li>
+    <li><strong>Le pluriel silencieux</strong> — <em>les billets sont gratuits</em> has three
+      silent plural markers.</li>
+    <li><strong>Homophones verbaux</strong> — a/à, et/est, ou/où, son/sont, on/ont.</li>
+    <li><strong>Accord du participe avec être</strong> — <em>elle est allée</em>,
+      <em>elles se sont levées</em>.</li>
+    <li><strong>Élision</strong> — j'ai, l'hôtel, qu'est-ce, d'accord.</li>
+    <li><strong>Liaison</strong> — vous‿avez, les‿amis; hearing the consonant that appears.</li>
+    <li><strong>Enchaînement</strong> — no audible word boundaries at all.
+      <em>il est arrivé</em> → <em>i‿lè‿ta‿ri‿vé</em>.</li>
+  </ol>
+  <p>Five sentences a day beats twenty on Sunday. Ten minutes is genuinely tiring, and the
+  tiredness is the signal that it is working.</p>
+
+  <h3>Extraire les erreurs</h3>
+  <p>This is the hinge of the whole system: it converts a conversation you will otherwise forget
+  into cards you will see again on a schedule. Run it at the end of every session.</p>
+  <div class="prompt tall">
+    <button class="cp sm" onclick="cp(this)">Copier</button>
+    <pre id="p_extract">Now output my errors from this session as data. Obey the format exactly.
+
+RULES
+- Output ONLY the blocks below. No preamble, no commentary, no summary, no encouragement.
+- Use a TAB between fields. If you cannot emit tabs, use " | " instead.
+- Do NOT include a key/id column. The first field is the French.
+- ASCII apostrophes only ('), never curly ones. This is not cosmetic: the cards do a
+  character-exact comparison and a curly apostrophe breaks every elision permanently.
+- All accents must be correct and present. A dictation sentence with a missing accent is
+  worse than useless, because I will be drilled on the wrong spelling.
+- Leave a field empty rather than inventing content.
+- If a block has nothing to report, still emit the marker with nothing under it.
+
+#VOCAB
+Words I did not know, reached for and got wrong, or used in the wrong sense. Columns:
+fr | en | pos | genre | exemple | exemple_en | tags | source | notes
+  - fr: NOUNS MUST CARRY THEIR ARTICLE - "une gomme", never "gomme". This is enforced and
+    the row will be rejected without it.
+  - pos: one of n, v, adj, adv, prep, conj, pron, expr, num, det
+  - genre: m, f, mpl, fpl for nouns; a single hyphen "-" for everything else
+  - exemple: a short A1-level sentence, ideally the one from our conversation
+  - tags: a1.2 &lt;theme&gt; s2026-08-05    (use today's date)
+  - source: tutor
+
+#PHRASES
+One sentence per grammatical error I made, written CORRECTLY. These become dictation cards.
+Columns: fr | en | indice | piege | voice | tags | source | notes
+  - fr: the corrected sentence, 6-12 words, using vocabulary I already met today
+  - indice: a short French hint shown before I type, e.g. "passe compose avec etre"
+  - piege: name the specific trap in French - this is the most valuable field. e.g.
+    "accord du participe avec etre : allee" or "-ent est muet : ils parlent = il parle"
+  - voice: leave empty
+  - tags: a1.2 &lt;theme&gt; s2026-08-05
+  - source: error
+
+#VERBS
+Only verbs whose conjugation I actually got wrong. Columns:
+infinitif | en | groupe | drill | je | tu | il | nous | vous | ils | aux | pp | tags | notes
+  - groupe: er, ir, or irregulier
+  - drill: 6 if irregular, 3 if regular
+  - the six present-tense forms WITHOUT the pronoun ("parle", not "je parle")
+  - aux: avoir or etre (no accent)
+  - pp: the past participle, masculine singular
+
+#PAIRS
+Only if I confused two words that differ by one sound. Columns:
+mot_a | gloss_a | mot_b | gloss_b | ipa_a | ipa_b | contraste | tags | notes
+  - contraste: describe the articulatory difference in French, concretely - tongue position,
+    lip rounding, aperture. Not "these sound similar".
+
+Then, after the four blocks, output one final line starting with "TALLY:" giving the error
+count by category.</pre>
+  </div>
+
+  <h4>Le circuit</h4>
+  <ol>
+    <li>Copy the model's entire output. <strong>Do not tidy it</strong> — the parser accepts tabs,
+      pipe tables, runs of spaces and markdown fences, and ignores any preamble.</li>
+    <li>Paste into <code>deck/inbox.tsv</code>.</li>
+    <li><code>./fr inbox</code>. Passing rows are appended with a permanent key assigned.
+      <strong>Failing rows are written back into <code>inbox.tsv</code> with the reason in the
+      last column</strong> — fix in place and run again. Idempotent.</li>
+    <li><code>./fr</code>. About a second later the cards are in Anki.</li>
+  </ol>
+  <div class="warn"><strong>Be a little suspicious of two fields.</strong> <em>Gender</em> is
+  occasionally wrong — the build rejects any noun whose article and genre disagree, but it cannot
+  catch a noun confidently wrong in both. <em>Accents</em> on dictation sentences are the other:
+  a missing circumflex sails through validation and is then drilled into you. Both take ten
+  seconds to eyeball before <code>./fr inbox</code>.</div>
+
+  <h3>Ce que ça ne peut pas faire</h3>
+  <p><strong>It will not fail to understand you.</strong> The standing instructions push against
+  this as hard as instructions can, but they are asking a model to simulate a limitation it does
+  not have, and it will drift back to being helpful over a long session. Treat "the conversation
+  went smoothly" as weak evidence.</p>
+  <p><strong>It is a poor judge of your accent.</strong> It can tell you a vowel was wrong when it
+  is looking for one; it cannot reliably tell you <em>how</em> wrong, or catch the systematic
+  errors you make everywhere.</p>
+  <p><strong>It cannot diff.</strong> Scoring belongs to Anki.</p>
+  <p>For everything on that list, one hour a week with a human tutor is the fix, and it is cheap.</p>
+</section>
+
+<!-- ══ DECK ══════════════════════════════════════════════════════════════ -->
+<section id="deck">
+  <h2>Deck</h2>
+  <div class="hook"><strong>The TSVs are the source of truth. <code>francais.apkg</code> is a
+  build artefact.</strong> Never edit cards in Anki and expect it to survive. Edit the TSV, run
+  <code>./fr</code>, re-import. Your review history is preserved across rebuilds; your manual card
+  edits are not.</div>
+
+  <div class="grid g4">
+    <div class="stat"><div class="lab">Notes</div><div class="val">286</div><div class="tgt">from 160 source rows</div></div>
+    <div class="stat"><div class="lab">Cartes</div><div class="val">391</div><div class="tgt">4 note types</div></div>
+    <div class="stat"><div class="lab">Clips audio</div><div class="val">259</div><div class="tgt">2.5 MB · voix Thomas</div></div>
+    <div class="stat"><div class="lab">Rebuild à chaud</div><div class="val">0.2<span style="font-size:16px"> s</span></div><div class="tgt">cold : 110 s</div></div>
+  </div>
+
+  <h3>Le contrat qui rend les reconstructions sûres</h3>
+  <p>This is the one thing worth understanding before you touch anything.</p>
+  <p>Anki decides whether an imported note is <em>the same note you already have</em> by its
+  <strong>GUID</strong>. If a rebuild changes a GUID, re-importing creates a duplicate with zero
+  review history and orphans the old one. genanki's default GUID is a hash of every field — which
+  would mean fixing a typo, adding a missing accent or improving a gloss destroys your scheduling.
+  Those are exactly the edits you make weekly.</p>
+  <div class="warn"><strong>So: column 1 of every TSV is an opaque, permanent <code>key</code>,
+  and the GUID derives from that alone.</strong> Leave it blank when you add a row by hand — the
+  builder fills it in and writes the file back. From that moment every other field is freely
+  editable forever, including the French itself. The inverse also holds: changing a
+  <code>key</code> mints a new note and abandons the old one's history.</div>
+
+  <h3>Modifier</h3>
+  <div class="tw"><table>
+    <tr><th>Tu veux</th><th>Fais</th></tr>
+    <tr><td>fix a typo, gloss, example, tag</td><td>edit the TSV, <code>./fr</code>. History preserved.</td></tr>
+    <tr><td>add rows from a tutor session</td><td>paste into <code>inbox.tsv</code>, <code>./fr inbox &amp;&amp; ./fr</code></td></tr>
+    <tr><td>add a row by hand</td><td>append with an <strong>empty first column</strong>, <code>./fr</code></td></tr>
+    <tr><td>retire a card</td><td>delete the row, <code>./fr</code>. Anki keeps the old note until you delete it there too.</td></tr>
+    <tr><td>change a card's appearance</td><td>edit the template in <code>models.py</code> — read the header first</td></tr>
+  </table></div>
+
+  <h3>Le contrôle qualité</h3>
+  <p><code>validate.py</code> refuses to build on any of these, and each exists because of a
+  specific way the system fails silently.</p>
+  <div class="tw"><table>
+    <tr><th>Rejeté</th><th>Pourquoi</th></tr>
+    <tr><td>Nouns without an article</td><td><code>gomme</code> is rejected; <code>une gomme</code> is not. The article is the gender mnemonic and the audio says it aloud.</td></tr>
+    <tr><td>Article/gender disagreement</td><td><code>une table</code> tagged <code>m</code>. Gender is the field most often quietly wrong, and a wrong gender doesn't just sit there — spaced repetition drills it into you by design.</td></tr>
+    <tr><td>Curly apostrophes (U+2019)</td><td>The dictée card compares character by character. One smart quote pasted from a browser breaks <code>j'ai</code>, <code>l'école</code> and <code>qu'est-ce</code> permanently — and it is invisible on screen.</td></tr>
+    <tr><td><code>[[</code></td><td><code>say</code> reads it as an embedded speech command.</td></tr>
+    <tr><td>Various</td><td>non-breaking spaces, decomposed Unicode, stray tabs, wrong column counts, unknown <code>pos</code>/<code>source</code>, duplicate keys, blank required fields.</td></tr>
+  </table></div>
+
+  <h3>Les types de cartes</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Type</th><th>Cartes</th><th>Note</th></tr></thead>
+    <tr><td><code>FR Vocab v1</code></td><td>2</td><td>reconnaissance + production. Gender colour appears on the <strong>answer only</strong> — colouring the question would teach the colour, not the gender.</td></tr>
+    <tr><td><code>FR Dictée v1</code></td><td>1</td><td>audio in, you type it. Slow re-read is on the back, because Anki auto-plays every clip on a side.</td></tr>
+    <tr><td><code>FR Verbe v1</code></td><td>1</td><td>type-in. <code>Forme</code> carries the pronoun so elision (<code>j'ai</code>, <code>j'habite</code>) gets drilled.</td></tr>
+    <tr><td><code>FR Paire v1</code></td><td>2</td><td>the two fronts are <strong>visually identical</strong> and differ only in which clip plays — no positional cue to game.</td></tr>
+  </table></div>
+
+  <h3>Réglages Anki — une seule fois, à la main</h3>
+  <p>Deck options do not travel reliably inside an <code>.apkg</code>, so the builder never
+  touches them. After your first import, set these and leave them alone.</p>
+  <div class="card" id="ankisetup"></div>
+
+  <h3>L'audio</h3>
+  <p>macOS <code>say</code> (Thomas, fr_FR) → <code>afconvert</code> → <code>.m4a</code>, cached by
+  content hash. Two things worth knowing: <code>say</code> can write <code>.m4a</code> directly but
+  reserves a fixed 32 KB header regardless of clip length, so the <code>afconvert</code>
+  round-trip is a 3.5× size reduction at identical quality. And filenames are hashes of the text
+  <em>and</em> every synthesis parameter, so a cache wipe regenerates byte-identical names and
+  re-import will not duplicate media. MP3 is genuinely unavailable on macOS without installing an
+  encoder; Anki bundles mpv and plays <code>.m4a</code> without complaint — which also happens to
+  be the native format on iOS.</p>
+
+  <h3>Commandes</h3>
+  <div class="prompt"><pre>./fr            validate, synthesise missing audio, package, verify, open in Anki
+./fr inbox      drain deck/inbox.tsv into the canonical TSVs
+./fr check      validate the sources, build nothing
+./fr verify     re-check the last built .apkg
+
+python -m pytest deck/test_build.py -v     30 tests, incl. the GUID regressions</pre></div>
+  <p><code>./fr verify</code> runs 26 assertions against the built <code>.apkg</code>, read
+  straight out of its SQLite collection — no Anki needed. The first, <em>no duplicate GUIDs</em>,
+  is the one that protects everything else. The test suite mutates a gloss, an example and the
+  French itself, rebuilds, and asserts the GUID set is byte-for-byte identical.</p>
+
+  <h3>Provenance</h3>
+  <p>All 160 seeded rows were written for this deck on 2026-08-04 — vocabulary selection, example
+  sentences, glosses, dictation sentences, trap explanations and the articulatory descriptions.
+  Conjugation tables and IPA are facts about the language, not creative content.</p>
+  <p><strong>Deliberately not used:</strong> commercial frequency dictionaries, publisher
+  wordlists (Édito, Défi, Alter Ego, Cosmopolite), shared AnkiWeb decks with unstated licensing,
+  or scraped content of any kind.</p>
+</section>
+
+<!-- ══ JOURNAL ═══════════════════════════════════════════════════════════ -->
+<section id="journal">
+  <h2>Journal</h2>
+  <div class="hook"><strong>This is the instrument.</strong> Everything else is machinery for
+  producing French; this is the only part that tells you whether the machinery is working.</div>
+
+  <div class="card">
+    <h3>Ajouter une session</h3>
+    <div class="row">
+      <div class="field" style="flex:0 0 150px"><label>Date</label><input type="date" id="s_date"></div>
+      <div class="field" style="flex:0 0 110px"><label>Scénario</label><input type="text" id="s_scen" placeholder="11"></div>
+      <div class="field" style="flex:0 0 100px"><label>Minutes</label><input type="number" id="s_min" placeholder="15"></div>
+      <div class="field" style="flex:2 1 260px"><label>Ce qui coince</label><input type="text" id="s_note" placeholder="passé composé avec être toujours instable"></div>
+      <div class="field" style="flex:0 0 auto"><button class="pri" onclick="addSession()">Ajouter</button></div>
+    </div>
+    <p class="note" style="margin-top:14px;padding-top:12px">The last field is the only one that
+    earns its keep. It is what you will want when picking next week's scenarios, and the thing no
+    automated tally captures.</p>
+  </div>
+
+  <div class="card"><h3>Sessions</h3><div id="sesslist"></div></div>
+
+  <h3>La taxonomie des erreurs</h3>
+  <p>Ten values, fixed. The value of a taxonomy is entirely in not extending it casually.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Catégorie</th><th></th></tr></thead>
+    <tr><td><code>genre</code></td><td>wrong gender</td></tr>
+    <tr><td><code>accord</code></td><td>agreement — participle, adjective, plural</td></tr>
+    <tr><td><code>conjugaison</code></td><td>wrong verb form</td></tr>
+    <tr><td><code>temps</code></td><td>wrong tense</td></tr>
+    <tr><td><code>preposition</code></td><td>à / de / en / chez / dans confusion</td></tr>
+    <tr><td><code>elision</code></td><td>missing or wrong elision (je ai, le hôtel)</td></tr>
+    <tr><td><code>prononciation</code></td><td>a sound produced wrongly</td></tr>
+    <tr><td><code>lexique</code></td><td>wrong word, or reached for one and failed</td></tr>
+    <tr><td><code>ordre</code></td><td>word order</td></tr>
+    <tr><td><code>registre</code></td><td>tu/vous slip, or wrong level of formality</td></tr>
+  </table></div>
+  <p>Ending up with mostly <code>lexique</code> errors is the goal state: the grammar is automatic
+  and you are limited only by vocabulary, which is the tractable problem. A category flat for
+  three weeks is an instruction, not an observation.</p>
+</section>
+
+<!-- ══ NOTIONS ═══════════════════════════════════════════════════════════ -->
+<section id="notions">
+  <h2>Notions</h2>
+  <h3>00 · Les sons <span class="pill">pas encore construit</span></h3>
+  <div class="hook"><strong>This is why French is unhearable at A1.</strong> Not speed, and not
+  vocabulary — three specific things your ear was never trained to do. Fix these and connected
+  speech stops being a wall.</div>
+
+  <h4>1 · /y/ vs /u/ — <em>tu</em> and <em>tout</em></h4>
+  <p>Both are rounded, so an English ear — which uses rounding as the cue — hears one vowel where
+  French has two. The actual difference is <em>tongue position</em>: front for /y/, back for /u/.
+  Nobody tells you this, and until someone does you cannot hear it, because you are listening for
+  the wrong feature entirely.</p>
+
+  <h4>2 · Les trois nasales — /ɛ̃ ɑ̃ ɔ̃/</h4>
+  <p><em>vin</em>, <em>vent</em>, <em>vont</em>. English has nasalised vowels before nasal
+  consonants but does not use nasality to distinguish words, so the contrast is inaudible at first
+  and the consonant you expect at the end is not there.</p>
+
+  <h4>3 · L'enchaînement — no word boundaries</h4>
+  <p>This is the big one, and the reason French sounds like a single unbroken stream. French
+  re-syllabifies across word boundaries: <em>les amis</em> is not <em>les · amis</em> but
+  <em>le‿za‿mi</em>, and <em>il est arrivé</em> comes out <em>i‿lè‿ta‿ri‿vé</em>. You are
+  listening for gaps between words. There are none. Once you listen for <em>syllables</em>
+  instead, connected speech resolves.</p>
+
+  <h3>L'explainer, quand il sera construit</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Panneau</th><th>Ce qu'il fait</th></tr></thead>
+    <tr><td><strong>A · L'espace vocalique</strong></td><td>F1/F2 chart of the French vowels; click to hear. Drag a marker along the /y/↔/u/ continuum while a lip-and-tongue schematic morphs — the point being that the lips do not change and the tongue does.</td></tr>
+    <tr><td><strong>B · Les nasales</strong></td><td>/ɛ̃ ɑ̃ ɔ̃/ against their oral counterparts, with a velum-opening animation.</td></tr>
+    <tr><td><strong>C · L'enchaînement</strong></td><td>a sentence drawn as syllable blocks; a toggle re-syllabifies across word boundaries, with audio for each version. The panel prose genuinely cannot replace.</td></tr>
+    <tr><td><strong>Le test</strong></td><td>20-trial forced-choice block, scored, with a per-contrast breakdown and <code>localStorage</code> persistence so week 1 and week 6 are comparable.</td></tr>
+  </table></div>
+  <p>That last panel is why it is worth building rather than just reading about: it is a
+  <strong>measurement instrument</strong>, and it produces the baseline number the assessment
+  tracks. Audio comes from the Web Speech API, which reaches the same system Thomas voice from a
+  <code>file://</code> page, offline, at a cost of zero bytes.</p>
+  <div class="warn"><strong>Why it is not built yet — deliberately.</strong> It is the most
+  enjoyable piece in the project and the least load-bearing, which makes building it first the
+  classic procrastination trap. The daily loop had to work before anything got to be fun. The
+  <code>Français::Phonologie</code> cards already cover the same fifteen contrasts as spaced
+  repetition; this adds the <em>explanation</em> and the scored baseline, both worth having and
+  neither urgent.</p></div>
+</section>
+
+<!-- ══ SYSTÈME ═══════════════════════════════════════════════════════════ -->
+<section id="systeme">
+  <h2>Système</h2>
+  <p class="lede">The build roadmap. Unlike the study targets, this one genuinely completes.</p>
+
+  <div class="card">
+    <h3>Part I — Le système</h3>
+    <div id="rm1"></div>
+    <div class="bar"><i id="rm1bar" style="width:0%"></i></div>
+    <div class="barlab"><span id="rm1txt"></span></div>
+  </div>
+  <div class="card">
+    <h3>Part II — Les notions</h3>
+    <div id="rm2"></div>
+    <div class="bar"><i id="rm2bar" style="width:0%"></i></div>
+    <div class="barlab"><span id="rm2txt"></span></div>
+  </div>
+  <div class="card">
+    <h3>Part III — L'étude</h3>
+    <p style="font-size:14px;color:var(--muted);margin-top:0">This one never completes; the
+    targets are the point.</p>
+    <div id="rm3"></div>
+  </div>
+
+  <h3>Installation</h3>
+  <div class="prompt"><pre>brew install --cask anki
+python3 -m pip install genanki</pre></div>
+  <p>That is the complete list. Audio uses macOS's built-in <code>say</code> and
+  <code>afconvert</code> — no ffmpeg, no downloads, no API keys.</p>
+
+  <h3>Anki sur le téléphone</h3>
+  <p>Everything here works on a phone, and it is worth setting up early — the ten minutes of
+  reviews is the part that must not be skipped, and it is far more likely to happen on a commute
+  than at a desk.</p>
+  <div class="tw"><table>
+    <tr><th></th><th></th></tr>
+    <tr><td><strong>iOS</strong></td><td>AnkiMobile — paid, one-off. The only iOS client that syncs properly, and the purchase funds Anki's development.</td></tr>
+    <tr><td><strong>Android</strong></td><td>AnkiDroid — free.</td></tr>
+    <tr><td><strong>Sync</strong></td><td>A free AnkiWeb account. Desktop syncs up, phone syncs down. Media syncs too, and 2.5 MB is nothing.</td></tr>
+  </table></div>
+  <div class="warn"><strong>The card types all survive the move.</strong> Type-in answers work on
+  both clients with the character-exact diff intact — AnkiDroid shows the input in a box at the
+  bottom rather than inline, which is the only visible difference. Audio plays on both;
+  <code>.m4a</code> is the native format on iOS and standard on Android. So the dictée cards, the
+  highest-value type here, work in your pocket.
+  <br><br><strong>Sync hygiene:</strong> sync before and after each device. The workflow is
+  build on the Mac → import to Anki desktop → sync up → phone syncs down. You never need the repo
+  on your phone for Anki.</div>
+
+  <h3>Sur GitHub</h3>
+  <div class="warn bad"><strong>GitHub Pages on a free personal account requires a
+  <em>public</em> repository</strong> — private-repo Pages needs a paid plan, and even then the
+  published site itself is public. That matters here for one specific reason: the whole basis for
+  typing your Édito/Défi chapter vocabulary into these TSVs is that it is private personal use of
+  a book you bought. A public repo changes that.
+  <br><br><strong>The clean split:</strong> keep <code>french-from-scratch</code> a
+  <em>private</em> GitHub repo — free, and it gives you version history and off-machine backup —
+  and get phone access to this page some other way. Publishing just this one file to a separate
+  public repo also works, since everything on this page is your own writing; the deck TSVs are the
+  only part with a provenance question.</div>
+
+  <h3>Sauvegarder cette page</h3>
+  <p>Progress on this page lives in your browser's <code>localStorage</code>, which means it is
+  per-browser and per-device — there is no server behind it. Use <strong>Export</strong> to write
+  a JSON file and <strong>Import</strong> to load it elsewhere. Keeping that JSON in the repo is
+  the simplest way to move progress between your Mac and your phone, and it doubles as a backup.</p>
+  <div class="row" style="margin-top:14px">
+    <button class="pri" onclick="exportState()">Export progress ↓</button>
+    <button onclick="document.getElementById('imp').click()">Import progress ↑</button>
+    <button onclick="if(confirm('Effacer toute la progression ?')){localStorage.removeItem(KEY);location.reload()}">Reset</button>
+  </div>
+
+  <div class="note">Built 2026-08-04. Everything on this page is self-contained — no network, no
+  fonts, no CDN. It works by double-clicking the file, and it works the same served from a URL.</div>
+</section>
+
+</main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+const KEY = "frfs.v1";
+const today = () => new Date().toISOString().slice(0,10);
+
+/* ── data ──────────────────────────────────────────────────────────────── */
+const DAILY = [
+  ["anki",  "Anki — cartes dues",        "10 min · dictée first, while your ear is fresh"],
+  ["tutor", "Session de tuteur",         "15 min · standing instructions → un scénario"],
+  ["harv",  "Récolte des erreurs",       "2 min · ./fr inbox && ./fr"],
+  ["pre",   "Pré-charger le chapitre",   "3 min · la règle la moins exploitée"],
+];
+
+const SYL = [
+  ["ch1","Se présenter, la famille","présent des verbes en -er ; adjectifs possessifs"],
+  ["ch2","Les commerces, les achats","articles partitifs ; quantités ; combien"],
+  ["ch3","La ville, l'orientation","prépositions de lieu ; impératif"],
+  ["ch4","Les transports, le voyage","futur proche ; l'heure ; à / en / chez"],
+  ["ch5","La routine, les horaires","verbes pronominaux ; adverbes de fréquence"],
+  ["ch6","Le logement","il y a ; comparatif simple"],
+  ["ch7","La nourriture, au restaurant","du / de la / des ; je voudrais"],
+  ["ch8","Le passé, raconter","passé composé — avoir vs être, accord"],
+  ["ch9","La santé, le corps","avoir mal à ; depuis"],
+  ["ch10","Les loisirs, les projets","futur proche ; vouloir / pouvoir / devoir"],
+];
+
+const SCEN = [
+  [1,"À la boulangerie","articles partitifs (du, de la, des)","pain, viennoiseries, quantités"],
+  [2,"Au restaurant — commander","je voudrais + nom ; l'addition","carte, plat, boisson, entrée"],
+  [3,"Réserver une chambre d'hôtel","dates, nombres, questions fermées","chambre, nuit, petit-déjeuner"],
+  [4,"À la gare — acheter un billet","l'heure, aller/retour","quai, horaire, correspondance"],
+  [5,"Demander son chemin","impératif, prépositions de lieu","à gauche, tout droit, en face"],
+  [6,"Chez le médecin","avoir mal à + partie du corps","tête, gorge, ventre, fièvre"],
+  [7,"À la pharmacie","il me faut + nom","ordonnance, comprimés, crème"],
+  [8,"Faire connaissance","présent, questions personnelles","métier, origine, famille"],
+  [9,"Au marché","quantités, prix, négociation légère","kilo, tranche, monnaie"],
+  [10,"Louer une voiture","futur proche, conditions","permis, assurance, essence"],
+  [11,"Raconter son week-end","avoir ou être au passé composé, et l'accord","verbes de déplacement"],
+  [12,"Décrire son appartement","il y a, prépositions","pièces, meubles, étage"],
+  [13,"Au téléphone — prendre rendez-vous","vouvoiement strict, politesse","disponible, créneau, annuler"],
+  [14,"Un problème à l'hôtel","se plaindre poliment ; ne...pas","bruit, chauffage, douche"],
+  [15,"Acheter des vêtements","accord de l'adjectif, couleurs","taille, essayer, cabine"],
+  [16,"Parler du temps qu'il fait","il fait + adjectif ; expressions","pluie, chaud, froid, vent"],
+  [17,"Inviter quelqu'un","on + verbe ; propositions","cinéma, verre, samedi"],
+  [18,"Expliquer son travail","vocabulaire simplifié, éviter le jargon","laboratoire, bactéries, images"],
+];
+
+/* ordered worst → best, so the stacked bar reads red-to-green as you improve */
+const CATS = [
+  ["genre","#ff6b6b"],["accord","#ff8a5c"],["conjugaison","#ffa94d"],["temps","#ffc14d"],
+  ["preposition","#ffd166"],["elision","#e2d96b"],["prononciation","#c2d86e"],
+  ["ordre","#9fd47a"],["registre","#8affc1"],["lexique","#5cc8ff"],
+];
+const CORE = ["genre","accord","conjugaison"];
+
+const ANKI_SETUP = [
+  ["a1","Nouvelles cartes / jour par sous-deck","Vocabulaire 20 · Dictée 5 · Verbes 10 · Phonologie 5"],
+  ["a2","FSRS activé",""],
+  ["a3","Bury new siblings + bury review siblings","this is what keeps a word's recognition and production cards off the same day"],
+  ["a4","Vérifié : l'audio se joue sur les 4 types",""],
+  ["a5","Vérifié : le diff de la dictée surligne un accent manquant",""],
+  ["a6","Vérifié : la couleur du genre est sur la réponse, pas la question",""],
+  ["a7","Compte AnkiWeb créé et premier sync fait",""],
+];
+
+const RM1 = [
+  ["s1","01 · Skeleton & protocol","folder layout, the daily loop, measurable targets",1],
+  ["s2","02 · Deck engine","frozen note types, the GUID contract, the QC gate",1],
+  ["s3","03 · Audio","say → .m4a, content-addressed cache, 259 clips in 2.5 MB",1],
+  ["s4","04 · Four note types","vocabulaire, dictée, verbes, paires minimales",1],
+  ["s5","05 · The tutor round-trip","session → inbox.tsv → deck, in one command",1],
+  ["s6","06 · ./fr drill verbs","timed drill — SRS optimises retention, not speed",0],
+  ["s7","07 · Lexique oracle","validate every noun's gender against Lexique 3.83 (CC BY-SA)",0],
+];
+const RM2 = [
+  ["n0","00 · Les sons (build first)","/y/ vs /u/, the nasals, enchaînement, a scored test",0],
+  ["n1","01 · Genre et articles","why the article is part of the word",0],
+  ["n2","02 · Le présent","the three engines in one picture",0],
+  ["n3","03 · Le passé composé","auxiliary choice and participle agreement",0],
+];
+const RM3 = [
+  ["e1","A1.2 · dictée","≥ 85% character accuracy on unseen sentences",0],
+  ["e2","A1.2 · phonologie","≥ 18/20 on the minimal-pair test",0],
+  ["e3","A1.2 · verbes","30 verbs, présent + passé composé, under 2 s each",0],
+  ["e4","A1.2 · lexique","600 notes, ≥ 60% arrived from class or a tutor session",0],
+];
+
+/* ── state ─────────────────────────────────────────────────────────────── */
+let S;
+function load(){
+  let raw = null;
+  try { raw = JSON.parse(localStorage.getItem(KEY)); } catch(e){}
+  S = Object.assign({daily:{date:"",items:{}}, roadmap:{}, syllabus:{},
+                     metrics:[], tally:[], sessions:[], anki:{}}, raw || {});
+  if (S.daily.date !== today()) S.daily = {date: today(), items:{}};
+  RM1.concat(RM2, RM3).forEach(r => {
+    if (!(r[0] in S.roadmap)) S.roadmap[r[0]] = !!r[3];
+  });
+  SYL.forEach(c => { if(!(c[0] in S.syllabus)) S.syllabus[c[0]] = {unite:"", pre:false}; });
+}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){ toast("Stockage plein"); } }
+
+function toast(msg){
+  const t = document.getElementById("toast");
+  t.textContent = msg; t.classList.add("on");
+  clearTimeout(t._t); t._t = setTimeout(()=>t.classList.remove("on"), 1700);
+}
+
+/* ── nav ───────────────────────────────────────────────────────────────── */
+document.querySelectorAll("[data-go]").forEach(a => a.onclick = e => {
+  e.preventDefault();
+  document.querySelectorAll("[data-go]").forEach(x => x.classList.toggle("on", x===a));
+  document.querySelectorAll("section").forEach(s => s.classList.toggle("on", s.id===a.dataset.go));
+  document.getElementById("nl").classList.remove("open");
+  window.scrollTo(0,0);
+  if (a.dataset.go === "dash") drawAll();
+});
+
+/* ── copy, with a file:// safe fallback ────────────────────────────────── */
+function cp(btn){
+  const text = btn.parentElement.querySelector("pre").textContent;
+  const done = () => { const o = btn.textContent; btn.textContent = "Copié ✓";
+                       setTimeout(()=>btn.textContent=o, 1400); toast("Copié"); };
+  if (navigator.clipboard && window.isSecureContext){
+    navigator.clipboard.writeText(text).then(done, () => legacy(text, done));
+  } else legacy(text, done);
+}
+function legacy(text, done){
+  const ta = document.createElement("textarea");
+  ta.value = text; ta.style.cssText = "position:fixed;opacity:0";
+  document.body.appendChild(ta); ta.select();
+  try { document.execCommand("copy"); done(); } catch(e){ toast("Copie impossible"); }
+  document.body.removeChild(ta);
+}
+
+/* ── checklist renderer ────────────────────────────────────────────────── */
+function checklist(host, rows, getter, setter){
+  host.innerHTML = "";
+  rows.forEach(([id, label, meta]) => {
+    const l = document.createElement("label"); l.className = "chk";
+    const i = document.createElement("input"); i.type = "checkbox"; i.checked = !!getter(id);
+    i.onchange = () => { setter(id, i.checked); save(); render(); };
+    const s = document.createElement("span");
+    s.textContent = label;
+    if (meta){ const m = document.createElement("span"); m.className="meta"; m.textContent=meta;
+               s.appendChild(m); }
+    l.append(i, s); host.appendChild(l);
+  });
+}
+function bar(barId, txtId, done, total, suffix){
+  const pct = total ? Math.round(done/total*100) : 0;
+  document.getElementById(barId).style.width = pct + "%";
+  document.getElementById(txtId).textContent = `${done} / ${total}${suffix||""}`;
+}
+
+/* ── syllabus ──────────────────────────────────────────────────────────── */
+function renderSyl(){
+  const tb = document.getElementById("syltable"); tb.innerHTML = "";
+  SYL.forEach(([tag, theme, gram]) => {
+    const st = S.syllabus[tag];
+    const tr = document.createElement("tr");
+    const u = document.createElement("td");
+    const ui = document.createElement("input"); ui.type="text"; ui.value = st.unite;
+    ui.placeholder = "—"; ui.style.width = "68px"; ui.style.textAlign="center";
+    ui.oninput = () => { st.unite = ui.value; save(); };
+    u.appendChild(ui);
+    const p = document.createElement("td");
+    const pi = document.createElement("input"); pi.type="checkbox"; pi.checked = st.pre;
+    pi.style.cssText="width:19px;height:19px;accent-color:#8affc1;cursor:pointer";
+    pi.onchange = () => { st.pre = pi.checked; save(); renderSyl(); };
+    p.appendChild(pi);
+    const td = t => { const e=document.createElement("td"); e.textContent=t; return e; };
+    tr.append(u, td(theme), td(gram));
+    const tg = document.createElement("td");
+    tg.innerHTML = `<code>${tag}</code>`; tr.appendChild(tg); tr.appendChild(p);
+    tb.appendChild(tr);
+  });
+  const done = SYL.filter(c => S.syllabus[c[0]].pre).length;
+  bar("sylbar","syltxt", done, SYL.length, " pré-chargés");
+}
+
+/* ── scenarios ─────────────────────────────────────────────────────────── */
+function renderScen(){
+  const tb = document.getElementById("scentable"); tb.innerHTML = "";
+  SCEN.forEach(([n, name, obj, vocab]) => {
+    const tr = document.createElement("tr");
+    tr.style.cursor = "pointer";
+    tr.title = "Copier la ligne d'ouverture";
+    tr.onclick = () => {
+      const line = `Scénario ${n} : ${name}. Tu poses des questions et tu me corriges. `
+                 + `On dit "tu". Objectif : ${obj}.`;
+      legacy(line, () => toast(`Scénario ${n} copié`));
+    };
+    [n, name, obj, vocab].forEach((v,i) => {
+      const td = document.createElement("td");
+      td.textContent = v;
+      if (i===0) td.style.cssText = "font-variant-numeric:tabular-nums;color:var(--muted)";
+      if (n===11 && i===1) td.innerHTML = `<strong style="color:var(--accent2)">${v}</strong>`;
+      tr.appendChild(td);
+    });
+    tb.appendChild(tr);
+  });
+}
+
+/* ── metrics ───────────────────────────────────────────────────────────── */
+function addMetric(){
+  const g = id => { const v = document.getElementById(id).value.trim();
+                    return v === "" ? null : parseFloat(v); };
+  const d = document.getElementById("m_date").value || today();
+  const e = {date:d, dictee:g("m_dictee"), pairs:g("m_pairs"), lat:g("m_lat")};
+  if (e.dictee===null && e.pairs===null && e.lat===null){ toast("Rien à enregistrer"); return; }
+  S.metrics = S.metrics.filter(m => m.date !== d).concat([e])
+               .sort((a,b) => a.date < b.date ? -1 : 1);
+  save(); ["m_dictee","m_pairs","m_lat"].forEach(i => document.getElementById(i).value="");
+  drawAll(); toast("Mesure enregistrée");
+}
+function latest(field){
+  for (let i = S.metrics.length-1; i >= 0; i--)
+    if (S.metrics[i][field] !== null && S.metrics[i][field] !== undefined)
+      return S.metrics[i][field];
+  return null;
+}
+function renderStats(){
+  const defs = [
+    ["Dictée", latest("dictee"), 85, "≥ 85% · cible A1.2", v => v+"%", false],
+    ["Paires minimales", latest("pairs"), 18, "≥ 18 / 20", v => v+"/20", false],
+    ["Latence verbes", latest("lat"), 2.0, "< 2.0 s", v => v+" s", true],
+    ["Sessions", S.sessions.length, null, "total enregistré", v => v, false],
+  ];
+  document.getElementById("stats").innerHTML = defs.map(([lab,v,tgt,sub,fmt,lower]) => {
+    let cls = "none", txt = "—";
+    if (v !== null && v !== undefined){
+      txt = fmt(v);
+      if (tgt === null) cls = "";
+      else if (lower) cls = v <= tgt ? "hit" : (v <= tgt*1.3 ? "near" : "miss");
+      else cls = v >= tgt ? "hit" : (v >= tgt*0.85 ? "near" : "miss");
+    }
+    return `<div class="stat"><div class="lab">${lab}</div>
+            <div class="val ${cls}">${txt}</div><div class="tgt">${sub}</div></div>`;
+  }).join("");
+}
+
+/* ── canvas helpers ────────────────────────────────────────────────────── */
+function setup(cv){
+  // Read the target height from data-h, never from the height ATTRIBUTE: assigning
+  // cv.height writes that attribute, so reading it back would compound on every redraw
+  // and the canvas would double in size each time a metric was logged.
+  const dpr = window.devicePixelRatio || 1;
+  const h = +cv.dataset.h;
+  const w = Math.max(cv.clientWidth || 0, 240);
+  cv.style.height = h + "px";
+  cv.width = Math.round(w*dpr); cv.height = Math.round(h*dpr);
+  const x = cv.getContext("2d"); x.setTransform(dpr,0,0,dpr,0,0);
+  x.clearRect(0,0,w,h); return [x,w,h];
+}
+function noData(x,w,h,msg){
+  x.fillStyle = "#9aa6bd"; x.font = "italic 13px -apple-system,sans-serif";
+  x.textAlign = "center"; x.fillText(msg, w/2, h/2); x.textAlign = "start";
+}
+function lineChart(id, field, max, target, colour){
+  const cv = document.getElementById(id); const [x,w,h] = setup(cv);
+  const pts = S.metrics.filter(m => m[field] !== null && m[field] !== undefined);
+  const P = {l:34, r:12, t:12, b:26};
+  const X = i => P.l + (pts.length<2 ? (w-P.l-P.r)/2 : i*(w-P.l-P.r)/(pts.length-1));
+  const Y = v => h-P.b - (v/max)*(h-P.t-P.b);
+  x.strokeStyle = "#28304a"; x.lineWidth = 1;
+  for (let i=0;i<=4;i++){
+    const y = P.t + i*(h-P.t-P.b)/4;
+    x.beginPath(); x.moveTo(P.l,y); x.lineTo(w-P.r,y); x.stroke();
+    x.fillStyle = "#9aa6bd"; x.font = "10px ui-monospace,monospace"; x.textAlign="right";
+    x.fillText(Math.round(max - i*max/4), P.l-6, y+3);
+  }
+  x.textAlign = "start";
+  if (!pts.length){ noData(x,w,h,"aucune mesure — enregistre-en une ci-dessus"); return; }
+  x.strokeStyle = "#8affc1"; x.setLineDash([4,4]); x.lineWidth = 1.4;
+  x.beginPath(); x.moveTo(P.l, Y(target)); x.lineTo(w-P.r, Y(target)); x.stroke();
+  x.setLineDash([]);
+  x.strokeStyle = colour; x.lineWidth = 2; x.beginPath();
+  pts.forEach((p,i) => i ? x.lineTo(X(i), Y(p[field])) : x.moveTo(X(i), Y(p[field])));
+  x.stroke();
+  pts.forEach((p,i) => { x.fillStyle = colour; x.beginPath();
+    x.arc(X(i), Y(p[field]), 3.5, 0, 7); x.fill(); });
+  x.fillStyle = "#9aa6bd"; x.font = "10px ui-monospace,monospace";
+  [0, pts.length-1].forEach(i => { if(pts[i]){
+    x.textAlign = i===0 ? "start" : "end";
+    x.fillText(pts[i].date.slice(5), X(i), h-8); }});
+  x.textAlign = "start";
+}
+
+/* ── tally ─────────────────────────────────────────────────────────────── */
+function renderTallyForm(){
+  document.getElementById("tallyform").innerHTML =
+    `<div class="field" style="flex:0 0 150px"><label>Date</label>
+       <input type="date" id="t_date"></div>` +
+    CATS.map(([c]) => `<div class="field" style="flex:0 0 105px"><label>${c.slice(0,9)}</label>
+       <input type="number" min="0" id="t_${c}" placeholder="0"></div>`).join("");
+  document.getElementById("t_date").value = today();
+  document.getElementById("tallylegend").innerHTML =
+    CATS.map(([c,col]) => `<span><i style="background:${col}"></i>${c}</span>`).join("");
+}
+function addTally(){
+  const d = document.getElementById("t_date").value || today();
+  const e = {date:d}; let sum = 0;
+  CATS.forEach(([c]) => { const v = parseInt(document.getElementById("t_"+c).value) || 0;
+                          e[c] = v; sum += v; });
+  if (!sum){ toast("Aucune erreur saisie"); return; }
+  S.tally = S.tally.filter(t => t.date !== d).concat([e]).sort((a,b)=>a.date<b.date?-1:1);
+  save(); CATS.forEach(([c]) => document.getElementById("t_"+c).value = "");
+  drawAll(); toast("Relevé enregistré");
+}
+function drawTally(){
+  const cv = document.getElementById("c_tally"); const [x,w,h] = setup(cv);
+  const rows = S.tally.slice(-12);
+  if (!rows.length){ noData(x,w,h,"aucun relevé — colle une ligne TALLY: du tuteur");
+                     document.getElementById("coreshare").textContent = "—";
+                     document.getElementById("lexshare").textContent = "—"; return; }
+  const P = {l:30, r:10, t:10, b:24};
+  const maxTot = Math.max(...rows.map(r => CATS.reduce((s,[c])=>s+(r[c]||0),0)), 1);
+  const bw = Math.min(46, (w-P.l-P.r)/rows.length - 8);
+  x.strokeStyle="#28304a"; x.lineWidth=1;
+  for (let i=0;i<=3;i++){ const y = P.t + i*(h-P.t-P.b)/3;
+    x.beginPath(); x.moveTo(P.l,y); x.lineTo(w-P.r,y); x.stroke();
+    x.fillStyle="#9aa6bd"; x.font="10px ui-monospace,monospace"; x.textAlign="right";
+    x.fillText(Math.round(maxTot - i*maxTot/3), P.l-5, y+3); }
+  x.textAlign="start";
+  rows.forEach((r,i) => {
+    const cx = P.l + (i+0.5)*(w-P.l-P.r)/rows.length - bw/2;
+    let acc = 0;
+    CATS.forEach(([c,col]) => {
+      const v = r[c]||0; if(!v) return;
+      const bh = v/maxTot*(h-P.t-P.b);
+      const y = h-P.b-acc-bh;
+      x.fillStyle = col; x.fillRect(cx, y, bw, bh); acc += bh;
+    });
+    x.fillStyle="#9aa6bd"; x.font="9px ui-monospace,monospace"; x.textAlign="center";
+    x.fillText(r.date.slice(5), cx+bw/2, h-8);
+  });
+  x.textAlign="start";
+  const last = rows[rows.length-1];
+  const tot = CATS.reduce((s,[c])=>s+(last[c]||0),0) || 1;
+  const core = CORE.reduce((s,c)=>s+(last[c]||0),0);
+  const pct = v => Math.round(v/tot*100) + "%";
+  const cs = document.getElementById("coreshare"), ls = document.getElementById("lexshare");
+  cs.textContent = pct(core);
+  cs.className = "val " + (core/tot <= .3 ? "hit" : core/tot <= .55 ? "near" : "miss");
+  ls.textContent = pct(last.lexique||0);
+  ls.className = "val " + ((last.lexique||0)/tot >= .4 ? "hit" : "near");
+}
+
+/* ── sessions ──────────────────────────────────────────────────────────── */
+function addSession(){
+  const e = {date: document.getElementById("s_date").value || today(),
+             scen: document.getElementById("s_scen").value.trim(),
+             min:  document.getElementById("s_min").value.trim(),
+             note: document.getElementById("s_note").value.trim()};
+  S.sessions.push(e); S.sessions.sort((a,b)=>a.date<b.date?1:-1); save();
+  ["s_scen","s_min","s_note"].forEach(i => document.getElementById(i).value="");
+  renderSessions(); renderStats(); toast("Session enregistrée");
+}
+function renderSessions(){
+  const host = document.getElementById("sesslist");
+  if (!S.sessions.length){ host.innerHTML =
+    `<div class="empty">Aucune session. La première : scénario 8 (faire connaissance).</div>`;
+    return; }
+  host.innerHTML = "";
+  S.sessions.forEach((s,i) => {
+    const d = document.createElement("div");
+    d.style.cssText = "padding:10px 0;border-bottom:1px solid var(--grid);font-size:14.5px;"
+                    + "display:flex;gap:12px;align-items:baseline";
+    d.innerHTML = `<span style="color:var(--accent);font-variant-numeric:tabular-nums;
+        flex:0 0 80px">${s.date.slice(5)}</span>
+      <span style="flex:1"><strong>${s.scen ? "scénario "+s.scen : "session"}</strong>
+        ${s.min ? `<span class="pill">${s.min} min</span>` : ""}
+        ${s.note ? `<br><span style="color:var(--muted);font-size:13.5px">${s.note}</span>` : ""}
+      </span>`;
+    const b = document.createElement("button"); b.className="sm"; b.textContent="×";
+    b.onclick = () => { S.sessions.splice(i,1); save(); renderSessions(); renderStats(); };
+    d.appendChild(b); host.appendChild(d);
+  });
+}
+
+/* ── export / import ───────────────────────────────────────────────────── */
+function exportState(){
+  const blob = new Blob([JSON.stringify(S,null,2)], {type:"application/json"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `frfs-progress-${today()}.json`;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(()=>URL.revokeObjectURL(a.href), 2000);
+  toast("Exporté");
+}
+function importState(input){
+  const f = input.files[0]; if(!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try {
+      const d = JSON.parse(r.result);
+      if (typeof d !== "object" || d === null) throw new Error("bad");
+      localStorage.setItem(KEY, JSON.stringify(d));
+      load(); render(); toast("Importé");
+    } catch(e){ toast("Fichier illisible"); }
+    input.value = "";
+  };
+  r.readAsText(f);
+}
+
+/* ── render ────────────────────────────────────────────────────────────── */
+function render(){
+  document.getElementById("daydate").textContent =
+    new Date().toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"});
+  checklist(document.getElementById("daily"), DAILY,
+            id => S.daily.items[id], (id,v) => S.daily.items[id]=v);
+  bar("daybar","daytxt", DAILY.filter(d=>S.daily.items[d[0]]).length, DAILY.length);
+
+  checklist(document.getElementById("rm1"), RM1.map(r=>[r[0],r[1],r[2]]),
+            id => S.roadmap[id], (id,v) => S.roadmap[id]=v);
+  bar("rm1bar","rm1txt", RM1.filter(r=>S.roadmap[r[0]]).length, RM1.length);
+  checklist(document.getElementById("rm2"), RM2.map(r=>[r[0],r[1],r[2]]),
+            id => S.roadmap[id], (id,v) => S.roadmap[id]=v);
+  bar("rm2bar","rm2txt", RM2.filter(r=>S.roadmap[r[0]]).length, RM2.length);
+  checklist(document.getElementById("rm3"), RM3.map(r=>[r[0],r[1],r[2]]),
+            id => S.roadmap[id], (id,v) => S.roadmap[id]=v);
+  checklist(document.getElementById("ankisetup"), ANKI_SETUP,
+            id => S.anki[id], (id,v) => S.anki[id]=v);
+
+  renderSyl(); renderSessions(); renderStats();
+}
+function drawAll(){
+  renderStats();
+  lineChart("c_dictee","dictee",100,85,"#5cc8ff");
+  lineChart("c_pairs","pairs",20,18,"#ffd166");
+  drawTally();
+}
+
+load();
+renderScen(); renderTallyForm();
+document.getElementById("m_date").value = today();
+document.getElementById("s_date").value = today();
+render(); drawAll();
+let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(drawAll, 150); });
+</script>
+</body>
+</html>
