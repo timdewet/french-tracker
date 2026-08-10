@@ -774,9 +774,11 @@ count by category.</pre>
   edits are not.</div>
 
   <div class="grid g4">
-    <div class="stat"><div class="lab">Notes</div><div class="val">286</div><div class="tgt">from 160 source rows</div></div>
-    <div class="stat"><div class="lab">Cartes</div><div class="val">391</div><div class="tgt">4 note types</div></div>
-    <div class="stat"><div class="lab">Clips audio</div><div class="val">259</div><div class="tgt">2.5 MB · voix Thomas</div></div>
+    <!-- Rewritten by ./fr on every build — see inject_stats() in deck/build.py.
+         Do not hand-edit; the next build overwrites them. -->
+    <div class="stat"><div class="lab">Notes</div><div class="val" data-stat="notes">303</div><div class="tgt" data-stat="rows">from 177 source rows</div></div>
+    <div class="stat"><div class="lab">Cartes</div><div class="val" data-stat="cards">425</div><div class="tgt">4 note types</div></div>
+    <div class="stat"><div class="lab">Clips audio</div><div class="val" data-stat="clips">291</div><div class="tgt" data-stat="size">2.9 MB · voix Thomas</div></div>
     <div class="stat"><div class="lab">Rebuild à chaud</div><div class="val">0.2<span style="font-size:16px"> s</span></div><div class="tgt">cold : 110 s</div></div>
   </div>
 
@@ -823,6 +825,24 @@ count by category.</pre>
     <tr><td><code>FR Verbe v1</code></td><td>1</td><td>type-in. <code>Forme</code> carries the pronoun so elision (<code>j'ai</code>, <code>j'habite</code>) gets drilled.</td></tr>
     <tr><td><code>FR Paire v1</code></td><td>2</td><td>the two fronts are <strong>visually identical</strong> and differ only in which clip plays — no positional cue to game.</td></tr>
   </table></div>
+
+  <h4>Les mots-outils sont amorcés, pas glosés</h4>
+  <p>Function words — <code>que</code>, <code>toujours</code>, <code>donc</code>,
+  <code>parce que</code> — do not get an English gloss on their production card. They get their
+  example sentence with the word gapped:</p>
+  <div class="prompt"><pre>Elle arrive ＿＿＿ en retard.        → toujours
+Je reste ＿＿＿'il pleut.            → parce que
+Il pleut, ＿＿＿ je reste.           → donc</pre></div>
+  <p>Two reasons, both learned the hard way from real failure data — function words were the
+  worst category in the deck at 63% pass, below dictation and verbs, which should never happen.
+  First, a bare gloss is often <em>unanswerable</em>: the card showed "always / still" and wanted
+  <code>toujours</code>, but <code>encore</code> is equally correct for "still", so you were
+  marked wrong for knowing a second word. Second, abstract adverbs have no hook —
+  <em>eraser → une gomme</em> carries a mental image, <em>almost → presque</em> is an arbitrary
+  sound-meaning pair. The gapped sentence fixes both at once, and the dangling apostrophe in
+  <code>＿＿＿'il</code> is deliberate: it tells you the answer elides.</p>
+  <p>Nouns, verbs and the rescue expressions keep the English prompt, where a gloss is
+  unambiguous and gapping would teach nothing.</p>
 
   <h3>Réglages Anki — une seule fois, à la main</h3>
   <p>Deck options do not travel reliably inside an <code>.apkg</code>, so the builder never
