@@ -776,9 +776,9 @@ count by category.</pre>
   <div class="grid g4">
     <!-- Rewritten by ./fr on every build — see inject_stats() in deck/build.py.
          Do not hand-edit; the next build overwrites them. -->
-    <div class="stat"><div class="lab">Notes</div><div class="val" data-stat="notes">303</div><div class="tgt" data-stat="rows">from 177 source rows</div></div>
-    <div class="stat"><div class="lab">Cartes</div><div class="val" data-stat="cards">425</div><div class="tgt">4 note types</div></div>
-    <div class="stat"><div class="lab">Clips audio</div><div class="val" data-stat="clips">291</div><div class="tgt" data-stat="size">2.9 MB · voix Thomas</div></div>
+    <div class="stat"><div class="lab">Notes</div><div class="val" data-stat="notes">306</div><div class="tgt" data-stat="rows">from 180 source rows</div></div>
+    <div class="stat"><div class="lab">Cartes</div><div class="val" data-stat="cards">429</div><div class="tgt">4 note types</div></div>
+    <div class="stat"><div class="lab">Clips audio</div><div class="val" data-stat="clips">297</div><div class="tgt" data-stat="size">3.0 MB · voix Thomas</div></div>
     <div class="stat"><div class="lab">Rebuild à chaud</div><div class="val">0.2<span style="font-size:16px"> s</span></div><div class="tgt">cold : 110 s</div></div>
   </div>
 
@@ -843,6 +843,18 @@ Il pleut, ＿＿＿ je reste.           → donc</pre></div>
   <code>＿＿＿'il</code> is deliberate: it tells you the answer elides.</p>
   <p>Nouns, verbs and the rescue expressions keep the English prompt, where a gloss is
   unambiguous and gapping would teach nothing.</p>
+
+  <div class="warn bad"><strong>Ajouter un champ ne migre pas tout seul.</strong> Appending a
+  field is safe for your review history, but it does <em>not</em> migrate on import. If the
+  incoming notetype has a different field count from the one already in your collection, Anki
+  does not update it — it <strong>clones it under a new id with a <code>+</code> suffix</strong>
+  (<code>FR Vocab v1+</code>) and files the new notes there, leaving your existing notes on the
+  old notetype without the new field. The import looks successful and the change silently never
+  reaches the cards it was meant to fix. This is exactly what happened with
+  <code>Amorce</code> on 11 August.
+  <br><br>To add a field to a live notetype: <strong>Tools → Manage Note Types → Fields… →
+  Add</strong>, exact name, positioned last — <em>then</em> run <code>./fr</code> and import.
+  Delete any stale <code>+</code> notetype first, after checking its review count.</div>
 
   <h3>Réglages Anki — une seule fois, à la main</h3>
   <p>Deck options do not travel reliably inside an <code>.apkg</code>, so the builder never
